@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSO 2026 – AGQ Labs | Caserones</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#4A4080;--gr:#7ABD3B;--te:#007B7F;--td:#005A5D;--am:#F59E0B;--re:#EF4444;--bl:#3B82F6;--bg:#F0F4F8;--ca:#FFF;--bo:#E2E8F0;--tx:#1E293B;--mu:#64748B;--sw:252px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh}
+/* SIDEBAR */
+#sb{width:var(--sw);min-height:100vh;background:var(--pu);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:100;overflow-y:auto}
+.sbl{padding:22px 18px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sbn{color:#fff;font-size:16px;font-weight:700}.sbs{color:rgba(255,255,255,.5);font-size:11px;margin-top:2px}
+.sbb{display:inline-block;background:var(--gr);color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;margin-top:5px;font-family:'DM Mono',monospace}
+.ss{padding:14px 10px 4px}.sl{color:rgba(255,255,255,.35);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:0 8px;margin-bottom:3px}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;color:rgba(255,255,255,.7);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;margin-bottom:1px}
+.ni:hover{background:rgba(255,255,255,.1);color:#fff}.ni.active{background:rgba(122,189,59,.22);color:var(--gr)}
+.ni-ic{font-size:14px;width:18px;text-align:center}
+.ms{padding:14px 10px;border-top:1px solid rgba(255,255,255,.12);margin-top:auto}
+.ms label{color:rgba(255,255,255,.45);font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;display:block;margin-bottom:5px}
+.ms select{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:7px 9px;border-radius:7px;cursor:pointer;appearance:none}
+.ms select option{background:var(--pu)}
+/* MAIN */
+#mn{margin-left:var(--sw);flex:1;padding:26px 26px 48px;max-width:calc(100vw - var(--sw));overflow-x:hidden}
+.pg{display:none}.pg.active{display:block}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+.pt{font-size:21px;font-weight:700;color:var(--pu)}.pst{font-size:12px;color:var(--mu);margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:'DM Sans',sans-serif}
+.bp{background:var(--te);color:#fff}.bp:hover{background:var(--td)}
+.bg{background:var(--gr);color:#fff}.bg:hover{filter:brightness(.9)}
+.bs{background:var(--bg);border:1px solid var(--bo);color:var(--tx)}
+/* KPI */
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kc{background:var(--ca);border-radius:11px;padding:16px 18px;border:1px solid var(--bo);position:relative;overflow:hidden}
+.kc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kt::before{background:var(--pu)}.ko::before{background:var(--gr)}.kp::before{background:var(--am)}.kl::before{background:var(--re)}
+.kla{font-size:10px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.kv{font-size:32px;font-weight:700;margin:3px 0 0;line-height:1}
+.kt .kv{color:var(--pu)}.ko .kv{color:var(--gr)}.kp .kv{color:var(--am)}.kl .kv{color:var(--re)}
+.ksu{font-size:11px;color:var(--mu);margin-top:1px}
+/* PROGRESS BAR */
+.gpw{background:var(--ca);border-radius:11px;border:1px solid var(--bo);padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:18px}
+.gpl{font-size:13px;font-weight:600;white-space:nowrap}
+.gpb{flex:1;height:10px;background:var(--bo);border-radius:20px;overflow:hidden}
+.gpf{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--te),var(--gr));transition:width .5s}
+.gpp{font-size:17px;font-weight:700;color:var(--te);font-family:'DM Mono',monospace;white-space:nowrap}
+/* SECTION BLOCKS */
+.sblk{margin-bottom:22px}
+.sh{display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:9px 9px 0 0;font-size:13px;font-weight:700;color:#fff;cursor:pointer;user-select:none}
+.sp1{background:var(--pu)}.sp2{background:var(--td)}.sp3{background:#1565C0}
+.stog{margin-left:auto;font-size:14px;transition:transform .2s}
+.spb{background:rgba(255,255,255,.2);font-size:10px;padding:2px 7px;border-radius:20px;font-family:'DM Mono',monospace}
+.atw{background:var(--ca);border:1px solid var(--bo);border-top:none;border-radius:0 0 9px 9px;overflow:hidden}
+table.at{width:100%;border-collapse:collapse}
+table.at thead th{background:var(--bg);font-size:10px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;padding:9px 11px;text-align:left;border-bottom:1px solid var(--bo)}
+table.at tbody tr{border-bottom:1px solid var(--bo)}
+table.at tbody tr:last-child{border-bottom:none}
+table.at tbody tr:hover{background:#F8FAFC}
+table.at td{padding:9px 11px;font-size:12px;vertical-align:middle}
+.aid{font-family:'DM Mono',monospace;font-size:10px;color:var(--mu)}
+/* RESPONSABLE BADGES */
+.rb{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
+.ra{background:#FEE2E2;color:#991B1B}   /* APR - red */
+.rd{background:#EDE9FE;color:#4C1D95}   /* ADC - purple */
+.rm{background:#DBEAFE;color:#1E3A8A}   /* ambos - blue */
+.fb{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:600;font-family:'DM Mono',monospace;white-space:nowrap}
+.fm{background:#DBEAFE;color:#1E40AF}.fe{background:#FEF9C3;color:#854D0E}.fp{background:#F0FDF4;color:#166534}.fo{background:#FCE7F3;color:#9D174D}
+/* STATUS SELECT */
+.stsel{padding:4px 7px;border-radius:6px;border:1px solid var(--bo);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer;background:var(--ca);min-width:128px}
+.sp {color:var(--mu)}.sg{border-color:var(--am);background:#FFFBEB;color:#92400E}
+.sd{border-color:var(--gr);background:#F0FDF4;color:#166534}
+.sl2{border-color:var(--re);background:#FEF2F2;color:#991B1B}
+.sn{border-color:#CBD5E1;background:#F8FAFC;color:var(--mu)}
+.mb{width:65px;height:5px;background:var(--bo);border-radius:20px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:4px}
+.mf{height:100%;border-radius:20px}
+.nit{width:100%;border:1px solid var(--bo);border-radius:5px;padding:4px 6px;font-family:'DM Sans',sans-serif;font-size:11px;resize:none;background:var(--ca);min-height:30px}
+.nit:focus{outline:none;border-color:var(--te)}
+/* CAPACITACIONES */
+.cgr{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:22px}
+.cc{background:var(--ca);border-radius:10px;border:1px solid var(--bo);overflow:hidden;transition:box-shadow .15s}
+.cc:hover{box-shadow:0 3px 12px rgba(0,0,0,.07)}
+.cch{padding:11px 13px 7px;display:flex;gap:8px;align-items:flex-start}
+.ccic{font-size:19px}.cct{font-size:12px;font-weight:700;line-height:1.3}.ccm{font-size:10px;color:var(--mu);margin-top:1px}
+.ccb{padding:0 13px 11px}
+.chps{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:7px}
+.chp{display:inline-flex;align-items:center;gap:3px;border-radius:20px;padding:2px 8px;font-size:10px;cursor:pointer;border:1px solid var(--bo);background:var(--bg);transition:all .1s;user-select:none}
+.chp.dn{background:#F0FDF4;border-color:#86EFAC;color:#166534;font-weight:600}
+.cpb{height:5px;background:var(--bo);border-radius:20px;overflow:hidden;margin-bottom:5px}
+.cpf{height:100%;border-radius:20px;transition:width .4s}
+/* TRABAJADORES */
+.wcard{background:var(--ca);border-radius:11px;border:1px solid var(--bo);overflow:hidden;margin-bottom:20px}
+.wch{padding:13px 18px;border-bottom:1px solid var(--bo);display:flex;align-items:center;justify-content:space-between}
+.wch h3{font-size:13px;font-weight:700;color:var(--pu)}
+table.wt{width:100%;border-collapse:collapse;font-size:12px}
+table.wt th{background:var(--bg);font-size:10px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;padding:8px 11px;text-align:center;border-bottom:1px solid var(--bo)}
+table.wt th.tl{text-align:left}
+table.wt td{padding:8px 11px;border-bottom:1px solid var(--bo);vertical-align:middle;text-align:center}
+table.wt td.tl{text-align:left}
+table.wt tr:last-child td{border-bottom:none}
+table.wt tr:hover td{background:#F8FAFC}
+.wi{border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--tx);width:100%}
+.wi:focus{outline:none;border-bottom:1px solid var(--te)}
+.wci{border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:11px;color:var(--mu);width:100%}
+.wci:focus{outline:none;border-bottom:1px solid var(--te)}
+.rut{font-family:'DM Mono',monospace;font-size:10px;color:var(--mu)}
+.chk{width:17px;height:17px;border-radius:50%;cursor:pointer;appearance:none;border:2px solid var(--bo);background:var(--ca);transition:all .15s;vertical-align:middle}
+.chk:checked{background:var(--gr);border-color:var(--gr)}
+/* SALUD OCUPACIONAL - SEMAFORO */
+.sem{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:700;border:2px solid transparent;cursor:default}
+.sv{background:#DCFCE7;border-color:#86EFAC;color:#166534}
+.saw{background:#FEF9C3;border-color:#FDE047;color:#92400E}
+.srr{background:#FEE2E2;border-color:#FCA5A5;color:#991B1B}
+.sgr{background:#F1F5F9;border-color:#CBD5E1;color:var(--mu)}
+.vf{border:1px solid var(--bo);border-radius:5px;padding:3px 5px;font-size:9px;font-family:'DM Mono',monospace;width:100px;text-align:center;display:block;margin-top:3px}
+.vf:focus{outline:none;border-color:var(--te)}
+.vfok{border-color:var(--gr)!important;background:#F0FDF4;color:#166534}
+.vfwn{border-color:var(--am)!important;background:#FFFBEB;color:#92400E}
+.vfrd{border-color:var(--re)!important;background:#FEF2F2;color:#991B1B}
+
+/* ── GESTIÓN DOCUMENTAL ── */
+.doc-cat{background:var(--ca);border-radius:11px;border:1px solid var(--bo);overflow:hidden;margin-bottom:18px}
+.doc-cat-h{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--bo);cursor:pointer;user-select:none}
+.doc-cat-ic{font-size:18px}.doc-cat-name{font-size:13px;font-weight:700;color:var(--pu);flex:1}
+.doc-cat-badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;font-family:'DM Mono',monospace}
+.doc-add-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:6px;border:1px dashed var(--bo);background:transparent;font-size:11px;color:var(--mu);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.doc-add-btn:hover{border-color:var(--te);color:var(--te)}
+table.dtbl{width:100%;border-collapse:collapse}
+table.dtbl thead th{background:var(--bg);font-size:10px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;padding:8px 14px;text-align:left;border-bottom:1px solid var(--bo)}
+table.dtbl thead th.tc{text-align:center}
+table.dtbl tbody tr{border-bottom:1px solid var(--bo);transition:background .1s}
+table.dtbl tbody tr:last-child{border-bottom:none}
+table.dtbl tbody tr:hover{background:#F8FAFC}
+table.dtbl td{padding:10px 14px;font-size:12px;vertical-align:middle}
+table.dtbl td.tc{text-align:center}
+.doc-name-cell{font-weight:600;color:var(--tx)}
+.doc-desc{font-size:10px;color:var(--mu);margin-top:2px}
+.doc-sem{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-size:13px;font-weight:700;border:2px solid transparent}
+.dsv{background:#DCFCE7;border-color:#86EFAC;color:#166534}
+.dsaw{background:#FEF9C3;border-color:#FDE047;color:#92400E}
+.dsrr{background:#FEE2E2;border-color:#FCA5A5;color:#991B1B}
+.dsgr{background:#F1F5F9;border-color:#CBD5E1;color:var(--mu)}
+.upload-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 12px;border:1.5px dashed var(--bo);border-radius:7px;cursor:pointer;transition:all .15s;min-width:120px}
+.upload-zone:hover{border-color:var(--te);background:#F0FDFA}
+.upload-zone.has-file{border-color:var(--gr);background:#F0FDF4;border-style:solid}
+.upload-zone.expired{border-color:var(--re);background:#FEF2F2;border-style:solid}
+.upload-zone.expiring{border-color:var(--am);background:#FFFBEB;border-style:solid}
+.upload-ico{font-size:16px}
+.upload-txt{font-size:10px;font-weight:600;color:var(--mu);text-align:center;line-height:1.3}
+.upload-fn{font-size:9px;color:var(--te);font-family:'DM Mono',monospace;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.venc-row{display:flex;align-items:center;gap:6px;margin-top:4px}
+.doc-venc-input{border:1px solid var(--bo);border-radius:5px;padding:3px 6px;font-size:10px;font-family:'DM Mono',monospace;width:110px}
+.doc-venc-input:focus{outline:none;border-color:var(--te)}
+.doc-action-btn{padding:4px 8px;border-radius:5px;border:1px solid var(--bo);background:var(--bg);font-size:10px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.doc-action-btn:hover{background:var(--te);color:#fff;border-color:var(--te)}
+.doc-action-del{padding:4px 8px;border-radius:5px;border:1px solid #FCA5A5;background:#FEF2F2;font-size:10px;cursor:pointer;font-family:'DM Sans',sans-serif;color:#991B1B}
+.doc-action-del:hover{background:#FEE2E2}
+.dias-badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:700;font-family:'DM Mono',monospace}
+.db-ok{background:#F0FDF4;color:#166534}
+.db-warn{background:#FEF3C7;color:#92400E}
+.db-late{background:#FEF2F2;color:#991B1B}
+.db-none{background:#F1F5F9;color:var(--mu)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideIn{from{transform:translateX(20px);opacity:0}to{transform:translateX(0);opacity:1}}
+.stbl{width:100%;border-collapse:collapse;font-size:11px}
+.stbl th{background:var(--bg);font-size:9px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;padding:8px 8px;border-bottom:1px solid var(--bo);text-align:center;white-space:nowrap}
+.stbl th.tl{text-align:left;min-width:155px}
+.stbl td{padding:7px 7px;border-bottom:1px solid var(--bo);text-align:center;vertical-align:middle}
+.stbl td.tl{text-align:left;font-size:11px;font-weight:500;padding-left:14px}
+.stbl tr:last-child td{border-bottom:none}
+.stbl tr:hover td{background:#F8FAFC}
+.leg{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 16px;background:var(--bg);border-bottom:1px solid var(--bo);font-size:11px}
+.li{display:flex;align-items:center;gap:5px}
+/* RESUMEN */
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.rc{background:var(--ca);border-radius:11px;border:1px solid var(--bo);padding:18px}
+.rc h3{font-size:13px;font-weight:700;margin-bottom:14px;color:var(--pu)}
+.dw{position:relative;width:120px;height:120px;margin:0 auto 12px}
+.dsv{transform:rotate(-90deg)}
+.dbg{fill:none;stroke:var(--bo);stroke-width:14}
+.dfl{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dasharray .6s}
+.dc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.dn{font-size:24px;font-weight:700;color:var(--pu);font-family:'DM Mono',monospace}
+.dl{font-size:10px;color:var(--mu)}
+.mbs{display:flex;align-items:flex-end;gap:4px;height:80px}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center}
+.bf{width:100%;border-radius:3px 3px 0 0;min-height:3px}
+.al{display:flex;gap:9px;align-items:flex-start;padding:9px 13px;border-radius:7px;font-size:12px;margin-bottom:7px}
+.aw{background:#FEF3C7;border-left:3px solid var(--am)}
+.ao{background:#F0FDF4;border-left:3px solid var(--gr)}
+.ai{background:#EFF6FF;border-left:3px solid var(--bl)}
+@media print{#sb{display:none}#mn{margin-left:0;max-width:100%;padding:10px}.btn{display:none}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--bo);border-radius:3px}
+</style>
+</head>
+<body>
+<nav id="sb">
+  <div class="sbl"><div class="sbn">AGQ Labs</div><div class="sbs">Caserones · Lundin Mining</div><div class="sbb">SSO 2026</div></div>
+  <div class="ss">
+    <div class="sl">Módulos</div>
+    <div class="ni active"  onclick="go('dash',this)">  <span class="ni-ic">📊</span> Dashboard</div>
+    <div class="ni"         onclick="go('acts',this)">  <span class="ni-ic">✅</span> Actividades SSO</div>
+    <div class="ni"         onclick="go('caps',this)">  <span class="ni-ic">🎓</span> Capacitaciones</div>
+    <div class="ni"         onclick="go('salud',this)"> <span class="ni-ic">👷</span> Trabajadores y Salud</div>
+    <div class="ni"         onclick="go('docs',this)">  <span class="ni-ic">📁</span> Gestión Documental</div>
+    <div class="ni"         onclick="go('exec',this)">  <span class="ni-ic">📋</span> Informe Ejecutivo</div>
+  </div>
+  <div class="ms">
+    <label>Mes en seguimiento</label>
+    <select id="msel" onchange="setMes()">
+      <option value="0">Enero</option><option value="1">Febrero</option><option value="2">Marzo</option>
+      <option value="3">Abril</option><option value="4">Mayo</option><option value="5">Junio</option>
+      <option value="6">Julio</option><option value="7">Agosto</option><option value="8">Septiembre</option>
+      <option value="9">Octubre</option><option value="10">Noviembre</option><option value="11">Diciembre</option>
+    </select>
+  </div>
+</nav>
+
+<main id="mn">
+
+<!-- DASHBOARD -->
+<div id="pg-dash" class="pg active">
+  <div class="ph">
+    <div><div class="pt">Dashboard SSO 2026</div><div class="pst">Monitoreo Integral de Recursos Hídricos · <span class="ml">—</span></div></div>
+    <button class="btn bp" onclick="print()">🖨 Imprimir</button>
+  </div>
+  <div class="kg">
+    <div class="kc kt"><div class="kla">Actividades del Mes</div><div class="kv" id="k0">—</div><div class="ksu">programadas</div></div>
+    <div class="kc ko"><div class="kla">Cumplidas</div><div class="kv" id="k1">—</div><div class="ksu" id="k1s">0%</div></div>
+    <div class="kc kp"><div class="kla">En Progreso / Pend.</div><div class="kv" id="k2">—</div><div class="ksu">requieren acción</div></div>
+    <div class="kc kl"><div class="kla">Atrasadas</div><div class="kv" id="k3">—</div><div class="ksu">sin completar</div></div>
+  </div>
+  <div class="gpw">
+    <div class="gpl">Cumplimiento global del mes</div>
+    <div class="gpb"><div class="gpf" id="gpf" style="width:0%"></div></div>
+    <div class="gpp" id="gpp">0%</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px">
+    <div class="kc" style="border-top:3px solid var(--pu)"><div class="kla">🏗 Liderazgo en Terreno</div><div style="margin-top:9px;height:6px;background:var(--bo);border-radius:20px;overflow:hidden"><div id="pb1" style="height:100%;border-radius:20px;background:var(--pu);width:0%;transition:width .5s"></div></div><div style="display:flex;justify-content:space-between;margin-top:4px"><span style="font-size:10px;color:var(--mu)" id="pb1t">0/0</span><span style="font-size:11px;font-weight:700;color:var(--pu);font-family:'DM Mono',monospace" id="pb1p">0%</span></div></div>
+    <div class="kc" style="border-top:3px solid var(--te)"><div class="kla">🛡 Controles Críticos FRM</div><div style="margin-top:9px;height:6px;background:var(--bo);border-radius:20px;overflow:hidden"><div id="pb2" style="height:100%;border-radius:20px;background:var(--te);width:0%;transition:width .5s"></div></div><div style="display:flex;justify-content:space-between;margin-top:4px"><span style="font-size:10px;color:var(--mu)" id="pb2t">0/0</span><span style="font-size:11px;font-weight:700;color:var(--te);font-family:'DM Mono',monospace" id="pb2p">0%</span></div></div>
+    <div class="kc" style="border-top:3px solid #1565C0"><div class="kla">📚 Aprendizaje Organizacional</div><div style="margin-top:9px;height:6px;background:var(--bo);border-radius:20px;overflow:hidden"><div id="pb3" style="height:100%;border-radius:20px;background:#1565C0;width:0%;transition:width .5s"></div></div><div style="display:flex;justify-content:space-between;margin-top:4px"><span style="font-size:10px;color:var(--mu)" id="pb3t">0/0</span><span style="font-size:11px;font-weight:700;color:#1565C0;font-family:'DM Mono',monospace" id="pb3p">0%</span></div></div>
+  </div>
+  <div style="background:var(--ca);border-radius:11px;border:1px solid var(--bo);overflow:hidden">
+    <div style="padding:12px 18px;border-bottom:1px solid var(--bo)"><h3 style="font-size:13px;font-weight:700;color:var(--pu)">⚠ Actividades Pendientes Este Mes</h3></div>
+    <div id="pl"></div>
+  </div>
+</div>
+
+<!-- ACTIVIDADES -->
+<div id="pg-acts" class="pg">
+  <div class="ph">
+    <div><div class="pt">Actividades SSO</div><div class="pst">Seguimiento mensual · <span class="ml">—</span></div></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn bs" onclick="markAll()">✅ Completar mes</button>
+      <button class="btn bp" onclick="print()">🖨 Imprimir</button>
+    </div>
+  </div>
+  <div id="act-c"></div>
+</div>
+
+<!-- CAPACITACIONES -->
+<div id="pg-caps" class="pg">
+  <div class="ph">
+    <div><div class="pt">Plan de Capacitaciones 2026</div><div class="pst">Registro de asistencia · AGQ Labs · Caserones</div></div>
+    <button class="btn bg" onclick="addCap()">+ Nueva</button>
+  </div>
+  <div id="cap-c"></div>
+</div>
+
+<!-- TRABAJADORES (hidden, merged into salud) -->
+<div id="pg-work" class="pg" style="display:none!important"></div>
+
+<!-- TRABAJADORES Y SALUD OCUPACIONAL -->
+<div id="pg-salud" class="pg">
+  <div class="ph">
+    <div><div class="pt">👷 Trabajadores y Salud Ocupacional</div><div class="pst">Dotación · IRL/ODI · Exámenes · Aptitudes · Semáforo de vencimiento · OAL: ACHS</div></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn bg" onclick="addWorker()">+ Trabajador</button>
+      <button class="btn bp" onclick="print()">🖨 Imprimir</button>
+    </div>
+  </div>
+
+  <!-- DOTACIÓN con IRL integrado -->
+  <div class="wcard" style="margin-bottom:18px">
+    <div class="wch">
+      <h3>👷 Dotación del Contrato · <span style="font-weight:400;color:var(--mu)">11 trabajadores · Clic en checkbox para actualizar</span></h3>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="wt">
+        <thead><tr>
+          <th class="tl" style="width:26px">#</th>
+          <th class="tl">Nombre</th>
+          <th class="tl">RUT</th>
+          <th class="tl">Cargo</th>
+          <th title="IRL/ODI · Información de Riesgos Laborales · Anual">IRL/ODI</th>
+          <th title="Entrega de EPP">EPP</th>
+          <th title="Tarjeta de Prevención">Tarjeta Prev.</th>
+          <th title="Formulario FRM">FRM</th>
+          <th>Estado</th>
+        </tr></thead>
+        <tbody id="wtb"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEMÁFOROS -->
+  <div class="wcard" style="margin-bottom:18px">
+    <div class="leg">
+      <strong style="font-size:11px;color:var(--pu)">SEMÁFORO:</strong>
+      <div class="li"><div class="sem sv">✓</div><span>Vigente</span></div>
+      <div class="li"><div class="sem saw">!</div><span>Por vencer ≤60 días</span></div>
+      <div class="li"><div class="sem srr">✗</div><span>Vencido</span></div>
+      <div class="li"><div class="sem sgr">—</div><span>Sin información</span></div>
+      <span style="margin-left:auto;font-size:10px;color:var(--mu)">Ingresa fecha de vencimiento para activar el semáforo</span>
+    </div>
+    <div style="padding:12px 18px;border-bottom:1px solid var(--bo)"><h3 style="font-size:13px;font-weight:700;color:var(--pu)">📚 Cursos Obligatorios</h3></div>
+    <div style="overflow-x:auto"><table class="stbl"><thead><tr id="ch"></tr></thead><tbody id="cb"></tbody></table></div>
+    <div style="padding:12px 18px;border-top:1px solid var(--bo);border-bottom:1px solid var(--bo)"><h3 style="font-size:13px;font-weight:700;color:var(--pu)">🩺 Exámenes Preocupacionales y Periódicos</h3></div>
+    <div style="overflow-x:auto"><table class="stbl"><thead><tr id="eh"></tr></thead><tbody id="eb"></tbody></table></div>
+    <div style="padding:12px 18px;border-top:1px solid var(--bo);border-bottom:1px solid var(--bo)"><h3 style="font-size:13px;font-weight:700;color:var(--pu)">🧠 Aptitudes, Licencias y Vacunas</h3></div>
+    <div style="overflow-x:auto"><table class="stbl"><thead><tr id="ah"></tr></thead><tbody id="ab"></tbody></table></div>
+  </div>
+</div>
+
+<!-- GESTIÓN DOCUMENTAL -->
+<div id="pg-docs" class="pg">
+  <div class="ph">
+    <div><div class="pt">📁 Gestión Documental</div><div class="pst">Arrastra el archivo aquí · La IA lo lee, clasifica y archiva automáticamente</div></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn bs" onclick="addDocCat()">+ Categoría</button>
+      <button class="btn bp" onclick="print()">🖨 Imprimir</button>
+    </div>
+  </div>
+
+  <!-- KPI docs -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px" id="doc-kpi"></div>
+
+  <!-- API KEY BANNER -->
+  <div id="apikey-banner" style="margin-bottom:16px">
+    <div id="apikey-config" style="background:#FFF7ED;border:1.5px solid #FED7AA;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:16px">
+      <div style="font-size:28px;flex-shrink:0">🔑</div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:700;color:#92400E;margin-bottom:4px">Configura tu API Key de Claude para activar el análisis IA</div>
+        <div style="font-size:11px;color:#B45309">Obtén tu key gratis en <strong>console.anthropic.com</strong> → API Keys → Create Key</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="apikey-input" type="password" placeholder="sk-ant-api03-..." 
+          style="border:1.5px solid #FED7AA;border-radius:8px;padding:8px 12px;font-size:12px;font-family:monospace;width:280px;outline:none;background:#fff"
+          onfocus="this.style.borderColor='#F97316'" onblur="this.style.borderColor='#FED7AA'"
+          onkeydown="if(event.key==='Enter')saveApiKey()">
+        <button onclick="saveApiKey()" 
+          style="background:#EA580C;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap"
+          onmouseover="this.style.background='#C2410C'" onmouseout="this.style.background='#EA580C'">
+          Guardar ✓
+        </button>
+      </div>
+    </div>
+    <div id="apikey-ok" style="display:none;background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:12px;padding:12px 20px;display:none;align-items:center;gap:12px">
+      <div style="font-size:20px">✅</div>
+      <div style="flex:1;font-size:13px;font-weight:600;color:#166534">API Key configurada · La IA está lista para analizar documentos</div>
+      <button onclick="clearApiKey()" style="font-size:11px;color:#64748B;background:none;border:1px solid #CBD5E1;border-radius:6px;padding:4px 10px;cursor:pointer">Cambiar key</button>
+    </div>
+  </div>
+
+  <!-- ZONA DE CARGA PRINCIPAL -->
+  <div id="drop-zone"
+    style="border:2.5px dashed #93C5FD;border-radius:16px;background:linear-gradient(135deg,#EFF6FF,#F0FDF4);padding:40px 32px;margin-bottom:20px;text-align:center;cursor:pointer;transition:all .2s;position:relative"
+    ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event)"
+    onclick="document.getElementById('bulk-upload').click()">
+    <input type="file" id="bulk-upload" multiple style="display:none" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" onchange="bulkUpload(this)">
+    <div style="font-size:52px;margin-bottom:12px" id="dz-icon">📄</div>
+    <div style="font-size:18px;font-weight:700;color:#1E40AF;margin-bottom:8px" id="dz-title">Arrastra el documento aquí</div>
+    <div style="font-size:13px;color:#3B82F6;margin-bottom:16px" id="dz-sub">o haz clic para seleccionar · PDF, JPG, PNG, Excel, Word</div>
+    <div style="display:inline-flex;align-items:center;gap:8px;background:#1E40AF;color:#fff;padding:10px 24px;border-radius:8px;font-size:13px;font-weight:600">
+      🤖 La IA clasifica solo · Sin configurar nada
+    </div>
+    <div style="margin-top:16px;display:flex;justify-content:center;gap:24px;font-size:11px;color:#6B7280">
+      <span>✅ Certificados ACHS</span>
+      <span>✅ Registros asistencia</span>
+      <span>✅ E-200 SERNAGEOMIN</span>
+      <span>✅ Cualquier documento SSO</span>
+    </div>
+  </div>
+
+  <!-- PANEL DE RESULTADOS IA (se muestra durante/después del análisis) -->
+  <div id="ai-panel" style="display:none;margin-bottom:20px"></div>
+
+  <!-- Leyenda -->
+  <div style="background:var(--ca);border-radius:10px;border:1px solid var(--bo);padding:10px 16px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:11px">
+    <strong style="color:var(--pu)">SEMÁFORO:</strong>
+    <div class="li"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#DCFCE7;border:2px solid #86EFAC;font-size:11px;font-weight:700;color:#166534">✓</span> Vigente</div>
+    <div class="li"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#FEF9C3;border:2px solid #FDE047;font-size:11px;font-weight:700;color:#92400E">!</span> Por vencer ≤60 días</div>
+    <div class="li"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#FEE2E2;border:2px solid #FCA5A5;font-size:11px;font-weight:700;color:#991B1B">✗</span> Vencido</div>
+    <div class="li"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#F1F5F9;border:2px solid #CBD5E1;font-size:11px;font-weight:700;color:var(--mu)">—</span> Sin documento</div>
+    <span style="margin-left:auto;font-size:10px;color:var(--mu)">Archivos guardados en el navegador</span>
+  </div>
+
+  <div id="docs-container"></div>
+</div>
+
+<!-- RESUMEN -->
+<div id="pg-exec" class="pg">
+  <div class="ph">
+    <div><div class="pt">📊 Informe Ejecutivo SSO</div><div class="pst">AGQ Labs · Monitoreo Integral de Recursos Hídricos · Mina Caserones – Lundin Mining · <span class="ml">—</span> 2026</div></div>
+    <button class="btn bp" onclick="printExec()">🖨 Imprimir / PDF</button>
+  </div>
+  <div id="exec-body"></div>
+</div>
+
+<div id="pg-resu" class="pg" style="display:none!important">
+  <div class="ph">
+    <div><div class="pt">Resumen Mensual</div><div class="pst">Reporte de cumplimiento · <span class="ml">—</span> 2026</div></div>
+    <button class="btn bp" onclick="print()">🖨 Exportar</button>
+  </div>
+  <div class="rg">
+    <div class="rc"><h3>Cumplimiento Anual Acumulado</h3>
+      <div class="dw">
+        <svg class="dsv" width="120" height="120" viewBox="0 0 120 120">
+          <circle class="dbg" cx="60" cy="60" r="46"/>
+          <circle class="dfl" id="dfl" cx="60" cy="60" r="46" stroke="var(--gr)" stroke-dasharray="0 289.0"/>
+        </svg>
+        <div class="dc"><div class="dn" id="dn">0%</div><div class="dl">completado</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center">
+        <div class="li"><div style="width:8px;height:8px;border-radius:50%;background:var(--gr)"></div><span style="font-size:11px;color:var(--mu)">Cumplidas</span></div>
+        <div class="li"><div style="width:8px;height:8px;border-radius:50%;background:var(--am)"></div><span style="font-size:11px;color:var(--mu)">En progreso</span></div>
+        <div class="li"><div style="width:8px;height:8px;border-radius:50%;background:var(--re)"></div><span style="font-size:11px;color:var(--mu)">Atrasadas</span></div>
+      </div>
+    </div>
+    <div class="rc"><h3>Actividades Cumplidas por Mes</h3>
+      <div class="mbs" id="mbs"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px;padding:0 1px">
+        <span style="font-size:8px;color:var(--mu)">E</span><span style="font-size:8px;color:var(--mu)">F</span><span style="font-size:8px;color:var(--mu)">M</span><span style="font-size:8px;color:var(--mu)">A</span><span style="font-size:8px;color:var(--mu)">M</span><span style="font-size:8px;color:var(--mu)">J</span><span style="font-size:8px;color:var(--mu)">J</span><span style="font-size:8px;color:var(--mu)">A</span><span style="font-size:8px;color:var(--mu)">S</span><span style="font-size:8px;color:var(--mu)">O</span><span style="font-size:8px;color:var(--mu)">N</span><span style="font-size:8px;color:var(--mu)">D</span>
+      </div>
+    </div>
+  </div>
+  <div class="rc" style="margin-bottom:20px"><h3>🔔 Alertas del Período</h3><div id="alist"></div></div>
+  <div style="background:var(--ca);border-radius:11px;border:1px solid var(--bo);padding:18px">
+    <h3 style="font-size:13px;font-weight:700;color:var(--pu);margin-bottom:9px">📝 Observaciones</h3>
+    <textarea class="nit" id="obs" style="min-height:80px;width:100%" placeholder="Observaciones generales del período..."></textarea>
+  </div>
+</div>
+</main>
+
+<script>
+// ══════════════════════════════════════════════════
+// DATOS
+// ══════════════════════════════════════════════════
+const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const APR='Experto Prev.',ADC='ADC - Jorge Uribe',AMB='APR + ADC';
+
+const ACTS=[
+  {id:'L01',p:1,el:'E1 – Liderazgo',n:'Revisar, incorporar y difundir descriptores de cargo por contrato',r:APR,f:'Mayo',fc:'fe',m:[4]},
+  {id:'L02',p:1,el:'E1 – Liderazgo',n:'Liderazgos visibles en terreno (registro plataforma Caserones)',r:ADC,f:'Mensual',fc:'fm',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'L03',p:1,el:'E1 – Liderazgo',n:'Verificación de controles críticos FRM',r:AMB,f:'Mensual',fc:'fm',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'L04',p:1,el:'E1 – Liderazgo',n:'Identificación y reporte peligros alto potencial (Hipo Hazard)',r:AMB,f:'Mensual',fc:'fm',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'L05',p:1,el:'E2 – Política SST',n:'Realizar y/o actualizar Política SST de AGQ Labs',r:APR,f:'Marzo',fc:'fe',m:[2]},
+  {id:'L06',p:1,el:'E2 – Política SST',n:'Publicar y difundir Política SST con registro de firmas',r:APR,f:'Abril',fc:'fe',m:[3]},
+  {id:'L07',p:1,el:'E5 – Objetivos',n:'Elaborar Plan SSO, objetivos, metas y programa 2026',r:APR,f:'Febrero',fc:'fe',m:[1]},
+  {id:'L08',p:1,el:'E5 – Objetivos',n:'Seguimiento mensual de cumplimiento de objetivos y metas',r:APR,f:'Mensual',fc:'fm',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'L09',p:1,el:'E7 – Comunicaciones',n:'Difundir charlas integrales de SSO (mínimo 4 por mes)',r:APR,f:'Mensual',fc:'fm',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'L10',p:1,el:'E7 – Comunicaciones',n:'Actualizar metodología de comunicación y consultas',r:APR,f:'Mayo',fc:'fe',m:[4]},
+  {id:'L11',p:1,el:'E7 – Comunicaciones',n:'Realizar actividades de reconocimiento al personal',r:ADC,f:'Trimestral',fc:'fe',m:[2,5,8,11]},
+  {id:'L12',p:1,el:'E11 – Seguimiento',n:'Reunión de revisión de evaluación de desempeño SSO',r:AMB,f:'Mensual',fc:'fm',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'L13',p:1,el:'E11 – Seguimiento',n:'Entregar E-200, Form. 32 y Cert. accidentabilidad ACHS – 3° día hábil',r:APR,f:'Mensual',fc:'fm',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'L14',p:1,el:'E11 – Seguimiento',n:'Programa calibración y mantención de equipos de monitoreo hídrico',r:APR,f:'Marzo',fc:'fe',m:[2]},
+  {id:'L15',p:1,el:'E13 – Revisión',n:'Metodología de revisión por la dirección del SGSSO',r:APR,f:'Jul.–Dic.',fc:'fe',m:[6,7,8,9,10,11]},
+  {id:'F01',p:2,el:'E3 – IPERO',n:'Revisar y/o actualizar Matriz IPERO (considerar incidentes)',r:APR,f:'Jun.–Oct.',fc:'fe',m:[5,6,7,8,9]},
+  {id:'F02',p:2,el:'E3 – IPERO',n:'Difundir Matriz IPERO actualizada al personal',r:APR,f:'Octubre',fc:'fe',m:[9]},
+  {id:'F03',p:2,el:'E3 – IPERO',n:'Mantener Matriz IPERO de terreno disponible en faena',r:APR,f:'Permanente',fc:'fp',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'F04',p:2,el:'E4 – Legal',n:'Autoevaluación legal (DS N°44, DS N°132, DS N°594, MINSAL)',r:APR,f:'Mar.–Abr.',fc:'fe',m:[2,3]},
+  {id:'F05',p:2,el:'E4 – Legal',n:'Elaborar e implementar planes de cierre de brechas legales',r:APR,f:'Según EECC',fc:'fo',m:[]},
+  {id:'F06',p:2,el:'E8 – Documentos',n:'Revisión procedimientos e instructivos (vigencia máx. 2 años)',r:APR,f:'Marzo',fc:'fe',m:[2]},
+  {id:'F07',p:2,el:'E8 – Documentos',n:'Mantener sistema de control de documentos actualizado',r:APR,f:'Semestral',fc:'fe',m:[5,11]},
+  {id:'F08',p:2,el:'E8 – Documentos',n:'Mantener respaldos Lista chequeo Reunión de Arranque',r:APR,f:'Permanente',fc:'fp',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'F09',p:2,el:'E9 – Operacional',n:'Autodiagnóstico controles críticos FRM + plan de acción',r:APR,f:'28-Feb.',fc:'fe',m:[1]},
+  {id:'F10',p:2,el:'E9 – Operacional',n:'Capacitar en FRM y controles críticos (monitoreo hídrico)',r:APR,f:'Marzo',fc:'fe',m:[2]},
+  {id:'F11',p:2,el:'E9 – Operacional',n:'Implementar estándares FRM y controles críticos en terreno',r:AMB,f:'Permanente',fc:'fp',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'F12',p:2,el:'E9 – Operacional',n:'Reportar peligros alto potencial (Hipo Hazard) plataforma Caserones',r:APR,f:'Mensual',fc:'fm',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+
+  {id:'F14',p:2,el:'E9 – Operacional',n:'Entregar Tarjeta Preventiva a cada trabajador (anual)',r:APR,f:'Anual',fc:'fe',m:[0]},
+  {id:'F15',p:2,el:'E9 – Operacional',n:'Estudio de necesidades de EPP básico y específico por cargo',r:APR,f:'Mar.–Jun.',fc:'fe',m:[2,3,4,5]},
+  {id:'F16',p:2,el:'E9 – Operacional',n:'Difusión Política de diversidad, inclusión y equidad de género',r:APR,f:'1° Sem.',fc:'fe',m:[0,1,2,3,4,5]},
+  {id:'F17',p:2,el:'E9 – Operacional',n:'Identificar protocolos MINSAL aplicables y autoevaluación',r:APR,f:'1° Sem.',fc:'fe',m:[0,1,2,3,4,5]},
+  {id:'F18',p:2,el:'E9 – Operacional',n:'Elaborar programa y monitorear cumplimiento protocolos MINSAL',r:APR,f:'Mensual',fc:'fm',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'F19',p:2,el:'E9 – Operacional',n:'Reportar indicadores de Salud e Higiene Ocupacional (enlace DSSO)',r:APR,f:'Mensual',fc:'fm',m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'F20',p:2,el:'E9 – Operacional',n:'Informar ADC Caserones sobre casos de enfermedad profesional',r:AMB,f:'Cada vez',fc:'fo',m:[]},
+  {id:'F21',p:2,el:'E9 – Operacional',n:'Autodiagnóstico Protocolos RESST abreviado (Circular 196-2025)',r:APR,f:'28-Feb.',fc:'fe',m:[1]},
+  {id:'F22',p:2,el:'E10 – Emergencias',n:'Revisar y/o actualizar Plan de Emergencias (incl. terrenos remotos)',r:APR,f:'Mar.–Abr.',fc:'fe',m:[2,3]},
+  {id:'F23',p:2,el:'E10 – Emergencias',n:'Capacitar personal en procedimiento de emergencias',r:APR,f:'Abr.–May.',fc:'fe',m:[3,4]},
+  {id:'F24',p:2,el:'E10 – Emergencias',n:'Desarrollar programa de simulacros internos',r:APR,f:'Mar.–Abr.',fc:'fe',m:[2,3]},
+  {id:'F25',p:2,el:'E10 – Emergencias',n:'Implementar brigadas de primera intervención',r:AMB,f:'Mar.–Abr.',fc:'fe',m:[2,3]},
+  {id:'A01',p:3,el:'E6 – Capacitación',n:'Identificar necesidades de capacitación e implementar plan anual',r:APR,f:'Marzo',fc:'fe',m:[2]},
+  {id:'A02',p:3,el:'E6 – Capacitación',n:'Desarrollo plan capacitación 2026 (ART, FRM, EPP, Emergencias, Primeros Auxilios)',r:APR,f:'Abr.–Dic.',fc:'fe',m:[3,4,5,6,7,8,9,10,11]},
+  {id:'A03',p:3,el:'E6 – Capacitación',n:'Difusión IRL (ex ODI) acorde al cargo – 100% de dotación',r:APR,f:'28-Feb.',fc:'fe',m:[1]},
+  {id:'A04',p:3,el:'E12 – Auditoría',n:'Autoevaluación semestral cumplimiento RESST + plan de acción',r:APR,f:'30-Abr.',fc:'fe',m:[3]},
+  {id:'A05',p:3,el:'E14 – No Conformidad',n:'Capacitar supervisores y ADC en gestión de incidentes (PE-DSSO-SSGRH-003)',r:APR,f:'Abril',fc:'fe',m:[3]},
+  {id:'A06',p:3,el:'E14 – No Conformidad',n:'Monitorear cierre de acciones correctivas de incidentes y auditorías',r:APR,f:'Cada vez',fc:'fo',m:[]},
+  {id:'A07',p:3,el:'E14 – No Conformidad',n:'Difundir e implementar acciones de Lecciones Aprendidas Caserones',r:APR,f:'Cada vez',fc:'fo',m:[]},
+  {id:'A08',p:3,el:'E14 – No Conformidad',n:'Difundir e implementar Alertas de Seguridad Caserones',r:APR,f:'Cada vez',fc:'fo',m:[]},
+];
+
+const CAPS=[
+  {id:'C01',ic:'📋',t:'Confección ART',mes:'Mar.–Abr.',dur:'2h',obl:true},
+  {id:'C02',ic:'🃏',t:'Uso de Tarjeta Preventiva',mes:'Marzo',dur:'1h',obl:true},
+  {id:'C03',ic:'🚨',t:'Reglamento de Emergencias Caserones',mes:'Abril',dur:'2h',obl:true},
+  {id:'C04',ic:'🆘',t:'Procedimiento de Emergencias AGQ Labs',mes:'Abril',dur:'1.5h',obl:true},
+  {id:'C05',ic:'🛡',t:'FRM y Controles Críticos',mes:'Marzo',dur:'3h',obl:true},
+  {id:'C06',ic:'🦺',t:'Uso y mantención de EPP',mes:'Abr.–May.',dur:'2h',obl:true},
+  {id:'C07',ic:'🧯',t:'Manejo de extintores',mes:'Abr.–May.',dur:'2h',obl:true},
+  {id:'C08',ic:'🏥',t:'Primeros Auxilios',mes:'May.–Jun.',dur:'8h',obl:true},
+  {id:'C09',ic:'💧',t:'Seguridad en muestreo hídrico en terreno',mes:'Marzo',dur:'2h',obl:true},
+  {id:'C10',ic:'📊',t:'Gestión de Incidentes PE-DSSO-SSGRH-003',mes:'Abril',dur:'3h',obl:true},
+  {id:'C11',ic:'⚖',t:'Requisitos Legales (DS N°44, N°132, N°594)',mes:'Mar.–Abr.',dur:'2h',obl:false},
+  {id:'C12',ic:'🌈',t:'Política de Diversidad e Inclusión',mes:'1° Semestre',dur:'1h',obl:false},
+];
+
+// SALUD OCUPACIONAL ITEMS
+const CURSOS=[
+  {id:'cs1',n:'5 Reglas de Oro DS N°44'},
+  {id:'cs2',n:'Reglamento Interno (RI)'},
+  {id:'cs3',n:'IRL / ODI'},
+  {id:'cs4',n:'Manejo Defensivo'},
+  {id:'cs5',n:'Trabajo en Altura Geográfica'},
+  {id:'cs6',n:'Espacios Confinados (si aplica)'},
+  {id:'cs7',n:'Trabajo en Altura Física (si aplica)'},
+];
+const EXAMS=[
+  {id:'ex1',n:'Examen Preocupacional'},
+  {id:'ex2',n:'Examen Periódico Anual'},
+  {id:'ex3',n:'Audiometría'},
+  {id:'ex4',n:'Espirometría'},
+  {id:'ex5',n:'Rx Tórax'},
+  {id:'ex6',n:'Evaluación Psicosensotécnica'},
+  {id:'ex7',n:'Test Alcohol y Drogas'},
+  {id:'ex8',n:'Aptitud Médica Altura Geográfica'},
+];
+const APTS=[
+  {id:'ap1',n:'Licencia de Conducir (clase)'},
+  {id:'ap2',n:'Permiso Trabajo Altura Geográfica'},
+  {id:'ap3',n:'Certificado Aptitud General'},
+  {id:'ap4',n:'Vacuna Influenza'},
+  {id:'ap5',n:'Vacuna COVID (refuerzo)'},
+];
+
+// TRABAJADORES
+let W=[
+  {id:'W1', n:'Percy Ariel Rojas González',     rut:'16.873.562-6', c:'Administrador de Contrato',  irl:false,epp:false,tar:false,frm:false},
+  {id:'W2', n:'Rodrigo Alberto Ángel Araya',    rut:'13.748.793-4', c:'Supervisor',                  irl:true, epp:false,tar:false,frm:false},
+  {id:'W3', n:'Jorge Eduardo Uribe Muñoz',      rut:'17.372.483-7', c:'Profesional Monitoreo Hídr.', irl:false,epp:false,tar:false,frm:false},
+  {id:'W4', n:'Fidel Alberto Andrades Chávez',  rut:'12.762.462-3', c:'Profesional Monitoreo Hídr.', irl:false,epp:false,tar:false,frm:false},
+  {id:'W5', n:'Armando Leovino Campusano Díaz', rut:'10.232.305-K', c:'Técnico de Terreno',          irl:false,epp:false,tar:false,frm:false},
+  {id:'W6', n:'Andrés Abelardo Calderón Rivas', rut:'12.289.360-K', c:'Técnico de Terreno',          irl:false,epp:false,tar:false,frm:false},
+  {id:'W7', n:'Ian Andrés Campillay González',  rut:'20.203.274-5', c:'Técnico de Terreno',          irl:false,epp:false,tar:false,frm:false},
+  {id:'W8', n:'Camilo Arturo Pizarro Castillo', rut:'13.422.866-0', c:'Técnico de Terreno',          irl:false,epp:false,tar:false,frm:false},
+  {id:'W9', n:'Kevin González',                 rut:'19.045.795-8', c:'Técnico de Terreno',          irl:false,epp:false,tar:false,frm:false},
+  {id:'W10',n:'Alexis Tabilo Ledesma',          rut:'13.177.851-1', c:'Técnico de Terreno',          irl:false,epp:false,tar:false,frm:false},
+  {id:'W11',n:'Luis Felipe Puebla General',     rut:'15.634.024-3', c:'APR / Experto Prevención',    irl:true, epp:false,tar:false,frm:false},
+];
+
+// STATE
+let mes=new Date().getMonth();
+let SM={},NM={},CA={},CD={},SD={
+  // ── PERCY ARIEL ROJAS GONZÁLEZ W1 · ACHS 04/02/2026 ────────────
+  'exa_ex1_W1':{f:'2027-02-04'},  // Preocupacional → vence 04/02/2027
+  'exa_ex2_W1':{f:'2027-02-04'},  // Periódico Anual → vence 04/02/2027
+  'exa_ex3_W1':{f:'2027-02-04'},  // Audiometría → incluida en evaluación
+  'exa_ex4_W1':{f:'2027-02-04'},  // Espirometría → incluida en evaluación
+  'exa_ex5_W1':{f:'2029-02-04'},  // Rx Tórax → Folio 0007096329, venc 04/02/2029
+  'exa_ex6_W1':{f:'2027-02-04'},  // Test Visual / Psicosensotécnica → Normal
+  'exa_ex7_W1':{f:'2027-02-04'},  // Test Alcohol y Drogas → Negativo
+  'exa_ex8_W1':{f:'2027-02-04'},  // Aptitud Altura Geográfica → Folio 0007096328, venc 04/02/2027
+  'apt_ap2_W1':{f:'2027-02-04'},  // Permiso Altura Geográfica → Folio 0007096328, venc 04/02/2027 (anual)
+  'apt_ap3_W1':{f:'2029-02-04'},  // Aptitud Altura Física → Folio 0007096330, venc 04/02/2029
+
+  // ── LUIS FELIPE PUEBLA GENERAL W11 · ACHS 20/02/2026 ────────────
+  'exa_ex1_W11':{f:'2028-02-20'}, // Preocupacional Básico → Folio 0007143557, venc 20/02/2028
+  'exa_ex2_W11':{f:'2028-02-20'}, // Periódico → incluido en evaluación 20/02/2026
+  'exa_ex3_W11':{f:'2028-02-20'}, // Audiometría → incluida en evaluación
+  'exa_ex4_W11':{f:'2028-02-20'}, // Espirometría → incluida en evaluación
+  'exa_ex5_W11':{f:'2028-02-20'}, // Rx Tórax → Normal (Rx previa 10/01/2023)
+  'exa_ex6_W11':{f:'2028-02-20'}, // Test Visual → Normal 20/02/2026 (Victor Cortes)
+  'exa_ex7_W11':{f:'2028-02-20'}, // Test Alcohol y Drogas → Negativo 20/02/2026
+  'exa_ex8_W11':{f:'2028-02-20'}, // Aptitud Altitud Geográfica → Folio 0007143700, venc 20/02/2028
+  'apt_ap2_W11':{f:'2028-02-20'}, // Permiso Altura Geográfica → Folio 0007143700, venc 20/02/2028
+  'apt_ap3_W11':{f:'2028-02-20'}, // Aptitud Altura Física → Folio 0007143558, venc 20/02/2028
+
+  // ── RODRIGO ALBERTO ÁNGEL ARAYA W2 ─────────────────────────────
+  'irl_irl1_W2': {f:'2026-03-26'},  // IRL Acta IT-627/0 · firmado 26-03-2025 · vence 26-03-2026
+
+  // ── LUIS FELIPE PUEBLA GENERAL W11 ──────────────────────────────
+  'irl_irl1_W11': {f:'2027-02-20'}, // IRL · estimado desde ingreso 20-02-2026
+};
+
+// ══════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════
+const gs=(id,m)=>SM[id+'_'+m]||'p';
+
+// ── API KEY MANAGEMENT ─────────────────────────────
+function getApiKey(){ return localStorage.getItem('agq_apikey')||''; }
+function saveApiKey(){
+  const key = document.getElementById('apikey-input').value.trim();
+  if(!key.startsWith('sk-')){
+    alert('La key debe comenzar con "sk-". Cópiala exactamente desde console.anthropic.com');
+    return;
+  }
+  localStorage.setItem('agq_apikey', key);
+  showApikeyOk();
+  showToast('✅ API Key guardada correctamente','ok');
+}
+function clearApiKey(){
+  localStorage.removeItem('agq_apikey');
+  document.getElementById('apikey-config').style.display='flex';
+  document.getElementById('apikey-ok').style.display='none';
+  document.getElementById('apikey-input').value='';
+}
+function showApikeyOk(){
+  document.getElementById('apikey-config').style.display='none';
+  document.getElementById('apikey-ok').style.display='flex';
+}
+function initApiKeyBanner(){
+  const key=getApiKey();
+  if(key){
+    showApikeyOk();
+  }
+}
+const ss=(id,m,v)=>{SM[id+'_'+m]=v;save()};
+const gn=(id,m)=>NM[id+'_'+m]||'';
+const sn=(id,m,v)=>{NM[id+'_'+m]=v;save()};
+
+function stMonth(m){
+  const a=ACTS.filter(x=>x.m.includes(m));
+  let d=0,g=0,l=0,na=0;
+  a.forEach(x=>{const s=gs(x.id,m);if(s==='d')d++;else if(s==='g')g++;else if(s==='l')l++;else if(s==='n')na++;});
+  const ef=a.length-na;
+  return{total:a.length,d,g,l,na,ef,pct:ef>0?Math.round(d/ef*100):0};
+}
+function stPilar(p,m){
+  const a=ACTS.filter(x=>x.p===p&&x.m.includes(m));
+  let d=0,na=0;
+  a.forEach(x=>{const s=gs(x.id,m);if(s==='d')d++;if(s==='n')na++;});
+  const ef=a.length-na;
+  return{total:a.length,d,pct:ef>0?Math.round(d/ef*100):0};
+}
+
+// SEMAFORO
+function sfClass(f){
+  if(!f)return'sgr';
+  const d=(new Date(f)-new Date())/(864e5);
+  if(d<0)return'srr';if(d<=60)return'saw';return'sv';
+}
+function sfIco(f){if(!f)return'—';const c=sfClass(f);return c==='sv'?'✓':c==='saw'?'!':'✗';}
+function sfTip(f){
+  if(!f)return'Sin información';
+  const d=Math.round((new Date(f)-new Date())/(864e5));
+  if(d<0)return'Vencido hace '+Math.abs(d)+' días';
+  if(d<=60)return'Vence en '+d+' días';
+  return'Vigente · vence '+f;
+}
+function getSF(t,i,w){return(SD[t+'_'+i+'_'+w]||{}).f||'';}
+function setSF(t,i,w,v){SD[t+'_'+i+'_'+w]={f:v};save();}
+function vfClass(f){const c=sfClass(f);return c==='sv'?'vfok':c==='saw'?'vfwn':c==='srr'?'vfrd':'';}
+
+function buildSalud(hid,bid,items,tid){
+  const h=document.getElementById(hid);
+  const b=document.getElementById(bid);
+  h.innerHTML='<th class="tl">Elemento</th>'+W.map(w=>'<th title="'+w.rut+'">'+w.n.split(' ').slice(0,2).join('<br>')+'</th>').join('');
+  b.innerHTML=items.map(item=>`<tr>
+    <td class="tl">${item.n}</td>
+    ${W.map(w=>{
+      const f=getSF(tid,item.id,w.id);
+      const sc=sfClass(f),ic=sfIco(f),tip=sfTip(f);
+      const vc=vfClass(f);
+      return`<td><div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+        <div class="sem ${sc}" title="${tip}">${ic}</div>
+        <input class="vf ${vc}" type="date" value="${f}" title="${tip}"
+          onchange="setSF('${tid}','${item.id}','${w.id}',this.value);buildSalud('${hid}','${bid}',${JSON.stringify(items).replace(/"/g,'&quot;')},'${tid}')">
+      </div></td>`;
+    }).join('')}
+  </tr>`).join('');
+}
+
+// ══════════════════════════════════════════════════
+// NAVEGACIÓN
+// ══════════════════════════════════════════════════
+function go(name,el){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  document.getElementById('pg-'+name).classList.add('active');
+  if(el)el.classList.add('active');
+  ({dash:rDash,acts:rActs,caps:rCaps,work:rWork,salud:()=>{rWork();rSalud();},docs:rDocs,resu:rResu,exec:rExec})[name]();
+}
+function setMes(){
+  mes=parseInt(document.getElementById('msel').value);
+  document.querySelectorAll('.ml').forEach(e=>e.textContent=MES[mes]);
+  const cur=document.querySelector('.pg.active').id.replace('pg-','');
+  if(cur==='dash')rDash();if(cur==='acts')rActs();if(cur==='resu')rResu();
+}
+
+// ══════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════
+function rDash(){
+  const s=stMonth(mes);
+  document.getElementById('k0').textContent=s.total;
+  document.getElementById('k1').textContent=s.d;
+  document.getElementById('k1s').textContent=s.pct+'% del mes';
+  document.getElementById('k2').textContent=s.g;
+  document.getElementById('k3').textContent=s.l;
+  document.getElementById('gpf').style.width=s.pct+'%';
+  document.getElementById('gpp').textContent=s.pct+'%';
+  [1,2,3].forEach(p=>{
+    const st=stPilar(p,mes);
+    document.getElementById('pb'+p).style.width=st.pct+'%';
+    document.getElementById('pb'+p+'t').textContent=st.d+'/'+st.total;
+    document.getElementById('pb'+p+'p').textContent=st.pct+'%';
+  });
+  const pend=ACTS.filter(a=>a.m.includes(mes)&&['p','g','l'].includes(gs(a.id,mes)));
+  const pl=document.getElementById('pl');
+  if(!pend.length){pl.innerHTML='<div style="padding:22px;text-align:center;color:var(--gr);font-weight:600">🎉 ¡Todas las actividades del mes completadas!</div>';return;}
+  pl.innerHTML=pend.slice(0,10).map(a=>{
+    const s=gs(a.id,mes);
+    const sc=s==='l'?'var(--re)':s==='g'?'var(--am)':'var(--mu)';
+    const sl=s==='l'?'⚠ Atrasada':s==='g'?'⏳ En progreso':'○ Pendiente';
+    const rc=a.r===APR?'ra':a.r===ADC?'rd':'rm';
+    return`<div style="display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--bo)">
+      <span style="font-size:10px;font-family:'DM Mono',monospace;color:var(--mu);width:34px">${a.id}</span>
+      <div style="flex:1;font-size:12px">${a.n}<div style="font-size:10px;color:var(--mu);margin-top:1px">${a.el}</div></div>
+      <span class="rb ${rc}">${a.r}</span>
+      <span style="font-size:11px;font-weight:600;color:${sc}">${sl}</span>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════
+// ACTIVIDADES
+// ══════════════════════════════════════════════════
+function rActs(){
+  const pi={1:{l:'1. Liderazgo en Terreno',c:'sp1'},2:{l:'2. Verificación Controles Críticos FRM',c:'sp2'},3:{l:'3. Aprendizaje Organizacional',c:'sp3'}};
+  let html='';
+  [1,2,3].forEach(p=>{
+    const acts=ACTS.filter(a=>a.p===p&&(a.m.includes(mes)||a.m.length===0));
+    const st=stPilar(p,mes);
+    const info=pi[p];
+    html+=`<div class="sblk"><div class="sh ${info.c}" onclick="togSec('p${p}')">
+      <span>${info.l}</span><span class="spb">${st.d}/${st.total} · ${st.pct}%</span>
+      <span class="stog" id="tog-p${p}">▼</span></div>
+      <div id="sec-p${p}" class="atw"><table class="at">
+        <thead><tr><th style="width:44px">ID</th><th>Elemento / Actividad</th><th style="width:110px">Responsable</th><th style="width:76px">Frec.</th><th style="width:134px">Estado</th><th style="width:96px">% Cumpl.</th><th style="width:160px">Observaciones</th></tr></thead>
+        <tbody>`;
+    acts.forEach(a=>{
+      const sv=gs(a.id,mes);
+      const sch=a.m.includes(mes);
+      const pct=sv==='d'?100:sv==='g'?50:0;
+      const fc=sv==='d'?'var(--gr)':sv==='g'?'var(--am)':sv==='l'?'var(--re)':'var(--bo)';
+      const rc=a.r===APR?'ra':a.r===ADC?'rd':'rm';
+      const scls=sv==='d'?'sd':sv==='g'?'sg':sv==='l'?'sl2':sv==='n'?'sn':'sp';
+      html+=`<tr style="${!sch?'opacity:0.4':''}">
+        <td class="aid">${a.id}</td>
+        <td style="font-size:12px;max-width:290px;line-height:1.4">${a.n}<br><span style="font-size:10px;color:var(--mu)">${a.el}${!sch?' · <em>No aplica este mes</em>':''}</span></td>
+        <td><span class="rb ${rc}">${a.r}</span></td>
+        <td><span class="fb ${a.fc}">${a.f}</span></td>
+        <td><select class="stsel ${scls}" onchange="updSt('${a.id}',${mes},this)" ${!sch?'disabled':''}>
+          <option value="p" ${sv==='p'?'selected':''}>○ Pendiente</option>
+          <option value="g" ${sv==='g'?'selected':''}>⏳ En progreso</option>
+          <option value="d" ${sv==='d'?'selected':''}>✅ Cumplida</option>
+          <option value="l" ${sv==='l'?'selected':''}>⚠ Atrasada</option>
+          <option value="n" ${sv==='n'?'selected':''}>— No aplica</option>
+        </select></td>
+        <td><div class="mb"><div class="mf" id="mf-${a.id}" style="width:${pct}%;background:${fc}"></div></div>
+          <span id="mp-${a.id}" style="font-size:10px;font-weight:700;font-family:'DM Mono',monospace;color:${fc}">${pct}%</span></td>
+        <td><textarea class="nit" rows="1" placeholder="Nota..." onchange="sn('${a.id}',${mes},this.value)">${gn(a.id,mes)}</textarea></td>
+      </tr>`;
+    });
+    html+=`</tbody></table></div></div>`;
+  });
+  document.getElementById('act-c').innerHTML=html;
+}
+function togSec(id){
+  const s=document.getElementById('sec-'+id),t=document.getElementById('tog-'+id);
+  const o=s.style.display!=='none';s.style.display=o?'none':'';t.textContent=o?'▶':'▼';
+}
+function updSt(id,m,sel){
+  ss(id,m,sel.value);
+  const v=sel.value;
+  sel.className='stsel '+(v==='d'?'sd':v==='g'?'sg':v==='l'?'sl2':v==='n'?'sn':'sp');
+  const pct=v==='d'?100:v==='g'?50:0;
+  const fc=v==='d'?'var(--gr)':v==='g'?'var(--am)':v==='l'?'var(--re)':'var(--bo)';
+  const mf=document.getElementById('mf-'+id);
+  const mp=document.getElementById('mp-'+id);
+  if(mf){mf.style.width=pct+'%';mf.style.background=fc;}
+  if(mp){mp.textContent=pct+'%';mp.style.color=fc;}
+}
+function markAll(){
+  ACTS.filter(a=>a.m.includes(mes)&&gs(a.id,mes)==='p').forEach(a=>ss(a.id,mes,'d'));
+  rActs();
+}
+
+// ══════════════════════════════════════════════════
+// CAPACITACIONES
+// ══════════════════════════════════════════════════
+function rCaps(){
+  let html='<div class="cgr">';
+  CAPS.forEach(c=>{
+    const d=W.filter(w=>CA[c.id+'_'+w.id]).length;
+    const pct=W.length>0?Math.round(d/W.length*100):0;
+    const bc=pct===100?'var(--gr)':pct>0?'var(--am)':'var(--bo)';
+    html+=`<div class="cc"><div class="cch"><div class="ccic">${c.ic}</div>
+      <div><div class="cct">${c.t}</div><div class="ccm">📅 ${c.mes} · ⏱ ${c.dur}${c.obl?' · <strong style="color:var(--re)">Obligatoria</strong>':''}</div></div></div>
+      <div class="ccb">
+        <div class="chps">${W.map(w=>{
+          const att=CA[c.id+'_'+w.id];
+          return`<div class="chp${att?' dn':''}" onclick="togAtt('${c.id}','${w.id}')" title="${w.n}">
+            ${att?'✅':''} ${w.n.split(' ')[0]}
+          </div>`;
+        }).join('')}</div>
+        <div class="cpb"><div class="cpf" style="width:${pct}%;background:${bc}"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+          <span style="font-size:11px;font-weight:700;font-family:'DM Mono',monospace;color:var(--te)">${d}/${W.length} · ${pct}%</span>
+          <input type="date" value="${CD[c.id]||''}" style="border:1px solid var(--bo);border-radius:5px;padding:3px 6px;font-size:10px;font-family:'DM Mono',monospace" onchange="CD['${c.id}']=this.value;save()" title="Fecha de realización">
+        </div>
+      </div></div>`;
+  });
+  html+='</div>';
+  // Summary table
+  html+=`<div style="background:var(--ca);border-radius:11px;border:1px solid var(--bo);overflow-x:auto;margin-bottom:20px">
+    <div style="padding:12px 18px;border-bottom:1px solid var(--bo)"><h3 style="font-size:13px;font-weight:700;color:var(--pu)">📊 Matriz de Asistencia</h3></div>
+    <table style="width:100%;border-collapse:collapse;font-size:11px">
+      <thead><tr>
+        <th style="padding:8px 14px;text-align:left;font-size:10px;font-weight:600;color:var(--mu);background:var(--bg);border-bottom:1px solid var(--bo)">Trabajador / RUT</th>
+        ${CAPS.map(c=>`<th style="padding:7px 5px;text-align:center;font-size:9px;background:var(--bg);border-bottom:1px solid var(--bo)" title="${c.t}">${c.ic}</th>`).join('')}
+        <th style="padding:8px 10px;text-align:center;font-size:10px;font-weight:600;color:var(--mu);background:var(--bg);border-bottom:1px solid var(--bo)">Total</th>
+      </tr></thead>
+      <tbody>${W.map(w=>{
+        const dn=CAPS.filter(c=>CA[c.id+'_'+w.id]).length;
+        const pt=Math.round(dn/CAPS.length*100);
+        const pc=pt===100?'var(--gr)':pt>0?'var(--am)':'var(--mu)';
+        return`<tr style="border-bottom:1px solid var(--bo)">
+          <td style="padding:8px 14px;font-size:12px;font-weight:600">${w.n}<div style="font-size:10px;color:var(--mu);font-weight:400">${w.rut}</div></td>
+          ${CAPS.map(c=>`<td style="text-align:center;padding:5px 4px">${CA[c.id+'_'+w.id]?'✅':'○'}</td>`).join('')}
+          <td style="text-align:center;font-size:12px;font-weight:700;font-family:'DM Mono',monospace;color:${pc}">${pt}%</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>
+  </div>`;
+  document.getElementById('cap-c').innerHTML=html;
+}
+function togAtt(cid,wid){CA[cid+'_'+wid]=!CA[cid+'_'+wid];save();rCaps();}
+function addCap(){const t=prompt('Nombre de la capacitación:');if(!t)return;CAPS.push({id:'C'+(CAPS.length+1).toString().padStart(2,'0'),ic:'📌',t,mes:'Según programa',dur:'—',obl:false});rCaps();}
+
+// ══════════════════════════════════════════════════
+// TRABAJADORES
+// ══════════════════════════════════════════════════
+function irlSem(wid){
+  // Get IRL date from SD, fallback to w.irl boolean
+  const f = getSF('irl','irl1',wid);
+  if(!f){
+    const w=W.find(x=>x.id===wid);
+    if(w&&w.irl) return '<span style="background:#F0FDF4;border:1.5px solid #86EFAC;color:#166534;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px">✅ Entregado</span>';
+    return '<span style="background:#F1F5F9;border:1.5px solid #CBD5E1;color:#94A3B8;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px">⬜ Pendiente</span>';
+  }
+  const sc=sfClass(f);
+  const dias=Math.ceil((new Date(f)-new Date())/(1000*60*60*24));
+  if(sc==='srr') return `<span style="background:#FEF2F2;border:1.5px solid #FCA5A5;color:#DC2626;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px">🔴 Vencido</span>`;
+  if(sc==='saw') return `<span style="background:#FFF7ED;border:1.5px solid #FED7AA;color:#EA580C;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px">🟠 Vence en ${dias}d</span>`;
+  return `<span style="background:#F0FDF4;border:1.5px solid #86EFAC;color:#166534;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px">🟢 Vigente · ${dias}d</span>`;
+}
+
+function rWork(){
+  document.getElementById('wtb').innerHTML=W.map((w,i)=>{
+    const flds=['epp','tar','frm'];
+    const irlOk=w.irl;
+    const done=flds.filter(k=>w[k]).length + (irlOk?1:0);
+    const total=4;
+    return`<tr>
+      <td class="tl" style="color:var(--mu);font-size:11px;font-family:'DM Mono',monospace">${i+1}</td>
+      <td class="tl"><input class="wi" value="${w.n}" placeholder="Nombre..." onchange="W[${i}].n=this.value;save()"><div class="rut">${w.rut}</div></td>
+      <td class="tl" style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mu)">${w.rut}</td>
+      <td class="tl"><input class="wci" value="${w.c}" onchange="W[${i}].c=this.value;save()"></td>
+      <td style="padding:6px 10px;text-align:center">${irlSem(w.id)}</td>
+      ${flds.map(f=>`<td><input type="checkbox" class="chk" ${w[f]?'checked':''} onchange="W[${i}]['${f}']=this.checked;save()"></td>`).join('')}
+      <td>${done===total
+        ?'<span style="background:#F0FDF4;color:#166534;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px">✅ Completo</span>'
+        :`<span style="background:#FEF3C7;color:#92400E;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px">${done}/${total} pend.</span>`}
+      </td>
+    </tr>`;
+  }).join('');
+}
+function addWorker(){if(W.length>=25){alert('Máximo 25');return;}W.push({id:'W'+(W.length+1),n:'',rut:'',c:'Técnico',irl:false,epp:false,tar:false,frm:false});rWork();save();}
+
+// ══════════════════════════════════════════════════
+// SALUD OCUPACIONAL
+// ══════════════════════════════════════════════════
+function rSalud(){
+  buildSalud('ch','cb',CURSOS,'cur');
+  buildSalud('eh','eb',EXAMS,'exa');
+  buildSalud('ah','ab',APTS,'apt');
+}
+
+// ══════════════════════════════════════════════════
+// INFORME EJECUTIVO
+// ══════════════════════════════════════════════════
+function semColor(f){
+  if(!f)return{bg:'#9E9E9E',label:'Sin dato',icon:'⚪'};
+  const c=sfClass(f);
+  if(c==='srr')return{bg:'#c62828',label:'Vencido',icon:'🔴'};
+  if(c==='saw')return{bg:'#E65100',label:'Vence pronto',icon:'🟠'};
+  return{bg:'#2E7D32',label:'Vigente',icon:'🟢'};
+}
+function printExec(){
+  window.print();
+}
+function rExec(){
+  const now=new Date();
+  const mes_act=MES[mes];
+  const s=stMonth(mes);
+  const pct=s.pct;
+  const pctColor=pct>=80?'#2E7D32':pct>=50?'#F9A825':'#c62828';
+
+  // Health semaforos per worker
+  const EXAM_KEYS=['ex1','ex2','ex3','ex4','ex5','ex6','ex7','ex8'];
+  const APT_KEYS=['ap2','ap3'];
+  const EXAM_NAMES={ex1:'Preocupacional',ex2:'Periódico',ex3:'Audiometría',ex4:'Espirometría',ex5:'Rx Tórax',ex6:'Test Visual',ex7:'Alcohol/Drogas',ex8:'Altitud Geog.'};
+  const APT_NAMES={ap2:'Altura Geog.',ap3:'Altura Física'};
+
+  function workerHealthStatus(wid){
+    const allDates=[];
+    EXAM_KEYS.forEach(k=>{const f=getSF('exa',k,wid);if(f)allDates.push(f);});
+    APT_KEYS.forEach(k=>{const f=getSF('apt',k,wid);if(f)allDates.push(f);});
+    if(!allDates.length)return{overall:'⚪',bg:'#9E9E9E',label:'Sin registros'};
+    const worst=allDates.reduce((acc,f)=>{
+      const sc=semColor(f);
+      if(sc.bg==='#c62828')return{overall:'🔴',bg:'#c62828',label:'Vencido'};
+      if(sc.bg==='#E65100'&&acc.bg!=='#c62828')return{overall:'🟠',bg:'#E65100',label:'Atención'};
+      if(sc.bg==='#F9A825'&&acc.bg!=='#c62828'&&acc.bg!=='#E65100')return{overall:'🟡',bg:'#F9A825',label:'Revisar'};
+      return acc;
+    },{overall:'🟢',bg:'#2E7D32',label:'Al día'});
+    return worst;
+  }
+
+  // Worker rows
+  const wRows=W.map(w=>{
+    const hs=workerHealthStatus(w.id);
+    const hasCur=CURSOS.some(c=>getSF('cur',c.id,w.id));
+    const hasIrl=w.irl;
+    const ok=hs.bg==='#2E7D32';
+    return `<tr>
+      <td style="padding:10px 14px;font-size:13px;font-weight:600;color:#1a1a2e">${w.n}</td>
+      <td style="padding:10px 14px;font-size:11px;color:#555">${w.c}</td>
+      <td style="padding:10px 14px;text-align:center"><span style="background:${hs.bg};color:#fff;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">${hs.overall} ${hs.label}</span></td>
+      <td style="padding:10px 14px;text-align:center;font-size:14px">${hasCur?'✅':'⬜'}</td>
+      <td style="padding:10px 14px;text-align:center;font-size:14px">${hasIrl?'✅':'⬜'}</td>
+    </tr>`;
+  }).join('');
+
+  // Activities by element
+  const ACTS_MES=ACTS.filter(a=>a.m.includes(mes));
+  const done=ACTS_MES.filter(a=>gs(a.id,mes)==='d').length;
+  const prog=ACTS_MES.filter(a=>gs(a.id,mes)==='g').length;
+  const pend=ACTS_MES.filter(a=>!['d','g','l'].includes(gs(a.id,mes))).length;
+
+  // Pending activities list
+  const pendList=ACTS.filter(a=>a.m.includes(mes)&&gs(a.id,mes)!=='d')
+    .map(a=>`<tr><td style="padding:8px 12px;font-size:12px">${a.el}</td><td style="padding:8px 12px;font-size:12px">${a.n}</td><td style="padding:8px 12px;font-size:11px;color:#555">${a.r}</td><td style="padding:8px 12px;text-align:center"><span style="background:${gs(a.id,mes)==='g'?'#E65100':'#9E9E9E'};color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">${gs(a.id,mes)==='g'?'En Progreso':'Pendiente'}</span></td></tr>`)
+    .join('');
+
+  document.getElementById('exec-body').innerHTML=`
+  <style>
+    @media print{
+      #sb,button,.btn{display:none!important}
+      #mn{margin:0!important;padding:0!important}
+      .pg{padding:0!important}
+      body{background:#fff!important}
+    }
+  </style>
+
+  <!-- PORTADA EJECUTIVA -->
+  <div style="background:linear-gradient(135deg,#1F4E79 0%,#2E75B6 100%);border-radius:14px;padding:36px 40px;margin-bottom:24px;color:#fff">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div style="font-size:11px;letter-spacing:.1em;opacity:.7;margin-bottom:6px;text-transform:uppercase">Informe Ejecutivo · Seguridad y Salud Ocupacional</div>
+        <div style="font-size:26px;font-weight:800;margin-bottom:4px">AGQ Labs Chile</div>
+        <div style="font-size:14px;opacity:.85">Monitoreo Integral de Recursos Hídricos · Mina Caserones – Lundin Mining</div>
+        <div style="font-size:13px;opacity:.7;margin-top:4px">Contrato 5200000130 · Período: ${mes_act} 2026</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:48px;font-weight:900;line-height:1">${pct}%</div>
+        <div style="font-size:12px;opacity:.8">Cumplimiento del mes</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px">
+      <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:16px;text-align:center">
+        <div style="font-size:28px;font-weight:800">${s.total}</div>
+        <div style="font-size:11px;opacity:.8">Actividades del mes</div>
+      </div>
+      <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:16px;text-align:center">
+        <div style="font-size:28px;font-weight:800;color:#A5D6A7">${done}</div>
+        <div style="font-size:11px;opacity:.8">Cumplidas ✅</div>
+      </div>
+      <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:16px;text-align:center">
+        <div style="font-size:28px;font-weight:800;color:#FFE082">${prog}</div>
+        <div style="font-size:11px;opacity:.8">En Progreso 🔄</div>
+      </div>
+      <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:16px;text-align:center">
+        <div style="font-size:28px;font-weight:800;color:#EF9A9A">${pend}</div>
+        <div style="font-size:11px;opacity:.8">Pendientes ⏳</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- METAS 2026 -->
+  <div style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:24px;margin-bottom:20px">
+    <h2 style="font-size:15px;font-weight:700;color:#1F4E79;margin:0 0 16px">🎯 Metas Cero Daño 2026</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+      ${[['Fatalidades','0','🟢','#2E7D32'],['Accidentes Graves','0','🟢','#2E7D32'],['IF','0.0','🟢','#2E7D32'],['IG','0.0','🟢','#2E7D32']].map(([k,v,ic,c])=>`
+      <div style="border:2px solid ${c};border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:24px">${ic}</div>
+        <div style="font-size:22px;font-weight:800;color:${c}">${v}</div>
+        <div style="font-size:11px;color:#555;margin-top:2px">${k}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- CUMPLIMIENTO POR BLOQUE -->
+  <div style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:24px;margin-bottom:20px">
+    <h2 style="font-size:15px;font-weight:700;color:#1F4E79;margin:0 0 16px">📋 Cumplimiento por Bloque – ${mes_act}</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+      ${[['🏗 Liderazgo en Terreno',1,'#7B1FA2'],['🛡 Controles Críticos FRM',2,'#00796B'],['📚 Aprendizaje Organizacional',3,'#1565C0']].map(([label,p,color])=>{
+        const bloc=ACTS.filter(a=>a.p===p&&a.m.includes(mes));
+        const bd=bloc.filter(a=>gs(a.id,mes)==='d').length;
+        const bt=bloc.length;
+        const bp=bt>0?Math.round(bd/bt*100):0;
+        return `<div style="border-left:4px solid ${color};padding:16px;background:#fafafa;border-radius:0 10px 10px 0">
+          <div style="font-size:12px;font-weight:700;color:${color};margin-bottom:10px">${label}</div>
+          <div style="font-size:28px;font-weight:900;color:#1a1a2e">${bp}%</div>
+          <div style="margin-top:8px;height:8px;background:#e0e0e0;border-radius:20px;overflow:hidden">
+            <div style="height:100%;width:${bp}%;background:${color};border-radius:20px"></div>
+          </div>
+          <div style="font-size:11px;color:#555;margin-top:4px">${bd} de ${bt} actividades</div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>
+
+  <!-- ESTADO TRABAJADORES -->
+  <div style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:24px;margin-bottom:20px">
+    <h2 style="font-size:15px;font-weight:700;color:#1F4E79;margin:0 0 16px">👷 Estado Salud Ocupacional – Trabajadores</h2>
+    <table style="width:100%;border-collapse:collapse">
+      <thead>
+        <tr style="background:#F5F5F5">
+          <th style="padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:#555;text-transform:uppercase">Trabajador</th>
+          <th style="padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:#555;text-transform:uppercase">Cargo</th>
+          <th style="padding:10px 14px;text-align:center;font-size:11px;font-weight:700;color:#555;text-transform:uppercase">Salud Ocupacional</th>
+          <th style="padding:10px 14px;text-align:center;font-size:11px;font-weight:700;color:#555;text-transform:uppercase">Capacitaciones</th>
+          <th style="padding:10px 14px;text-align:center;font-size:11px;font-weight:700;color:#555;text-transform:uppercase">IRL</th>
+        </tr>
+      </thead>
+      <tbody>${wRows}</tbody>
+    </table>
+  </div>
+
+  <!-- ACTIVIDADES PENDIENTES -->
+  ${pendList?`<div style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:24px;margin-bottom:20px">
+    <h2 style="font-size:15px;font-weight:700;color:#c62828;margin:0 0 16px">⚠ Actividades Pendientes / En Progreso – ${mes_act}</h2>
+    <table style="width:100%;border-collapse:collapse">
+      <thead><tr style="background:#FFF3E0">
+        <th style="padding:8px 12px;text-align:left;font-size:11px;font-weight:700;color:#555;text-transform:uppercase">Elemento</th>
+        <th style="padding:8px 12px;text-align:left;font-size:11px;font-weight:700;color:#555;text-transform:uppercase">Actividad</th>
+        <th style="padding:8px 12px;text-align:left;font-size:11px;font-weight:700;color:#555;text-transform:uppercase">Responsable</th>
+        <th style="padding:8px 12px;text-align:center;font-size:11px;font-weight:700;color:#555;text-transform:uppercase">Estado</th>
+      </tr></thead>
+      <tbody>${pendList}</tbody>
+    </table>
+  </div>`:'<div style="background:#E8F5E9;border:1px solid #A5D6A7;border-radius:12px;padding:20px;text-align:center;margin-bottom:20px"><span style="font-size:20px">🎉</span> <strong style="color:#2E7D32">¡Todas las actividades del mes están cumplidas!</strong></div>'}
+
+  <!-- PIE -->
+  <div style="text-align:center;color:#999;font-size:11px;padding:16px 0;border-top:1px solid #e0e0e0;margin-top:8px">
+    Informe generado el ${now.toLocaleDateString('es-CL',{day:'2-digit',month:'long',year:'numeric'})} · AGQ Labs Chile · APR Luis Felipe Puebla General · ACHS OAL
+  </div>`;
+}
+
+// RESUMEN
+// ══════════════════════════════════════════════════
+function rResu(){
+  const allD=ACTS.reduce((a,x)=>a+x.m.filter(m=>gs(x.id,m)==='d').length,0);
+  const allT=ACTS.reduce((a,x)=>a+x.m.length,0);
+  const yp=allT>0?Math.round(allD/allT*100):0;
+  const ci=2*Math.PI*46;
+  document.getElementById('dfl').setAttribute('stroke-dasharray',`${ci*(yp/100)} ${ci*(1-yp/100)}`);
+  document.getElementById('dn').textContent=yp+'%';
+  const mx=Math.max(...Array.from({length:12},(_,m)=>stMonth(m).d),1);
+  document.getElementById('mbs').innerHTML=Array.from({length:12},(_,m)=>{
+    const s=stMonth(m);
+    const h=Math.round((s.d/mx)*72);
+    const c=m<mes?'var(--gr)':m===mes?'var(--te)':'var(--bo)';
+    return`<div class="bc"><div class="bf" style="height:${h}px;background:${c};width:100%"></div></div>`;
+  }).join('');
+  const s=stMonth(mes);
+  let alerts=[];
+  if(s.l>0) alerts.push({t:'aw',m:`⚠ ${s.l} actividad(es) atrasada(s) en ${MES[mes]}.`});
+  if(s.pct>=100) alerts.push({t:'ao',m:`✅ ¡Cumplimiento 100% en ${MES[mes]}! Excelente gestión.`});
+  else if(s.pct>=75) alerts.push({t:'ao',m:`👍 Buen avance: ${s.pct}% de cumplimiento en ${MES[mes]}.`});
+  const ci2=CAPS.filter(c=>W.some(w=>!CA[c.id+'_'+w.id])).length;
+  if(ci2>0) alerts.push({t:'ai',m:`🎓 ${ci2} capacitación(es) sin completar con todos los trabajadores.`});
+  const ip=W.filter(w=>!w.irl&&w.n).length;
+  if(ip>0) alerts.push({t:'aw',m:`📋 ${ip} trabajador(es) sin IRL/ODI registrado.`});
+  // Vencimientos salud
+  let venc=0;
+  W.forEach(w=>{
+    [...CURSOS,...EXAMS,...APTS].forEach(item=>{
+      const tid=CURSOS.includes(item)?'cur':EXAMS.includes(item)?'exa':'apt';
+      const f=getSF(tid,item.id,w.id);
+      if(f&&(sfClass(f)==='saw'||sfClass(f)==='srr')) venc++;
+    });
+  });
+  if(venc>0) alerts.push({t:'aw',m:`🏥 ${venc} documento(s) de salud vencido(s) o por vencer en próximos 60 días.`});
+  // Doc alerts
+  const cats2=getDocCats();
+  let docExp=0,docWarn=0,docPend=0;
+  cats2.forEach(cat=>cat.docs.filter(d=>d.req).forEach(doc=>{
+    const c=docSemClass(doc);
+    if(c==='dsrr')docExp++;else if(c==='dsaw')docWarn++;else if(c==='dsgr')docPend++;
+  }));
+  if(docExp>0)  alerts.push({t:'aw',m:`📁 ${docExp} documento(s) obligatorio(s) vencido(s) en Gestión Documental.`});
+  if(docWarn>0) alerts.push({t:'aw',m:`📁 ${docWarn} documento(s) obligatorio(s) por vencer en menos de 60 días.`});
+  if(docPend>0) alerts.push({t:'ai',m:`📁 ${docPend} documento(s) obligatorio(s) aún sin cargar.`});
+  if(!alerts.length) alerts.push({t:'ao',m:'Sin alertas críticas para este período.'});
+  document.getElementById('alist').innerHTML=alerts.map(a=>`<div class="al ${a.t}">${a.m}</div>`).join('');
+}
+
+// ══════════════════════════════════════════════════
+// AUTO-SEMÁFORO: conecta resultado IA → semáforo trabajador
+// ══════════════════════════════════════════════════
+// ── VIGENCIAS POR TIPO DE DOCUMENTO ──────────────
+// Retorna fecha de vencimiento calculada desde fecha de emisión
+// ── VIGENCIAS OFICIALES (desde fecha del certificado) ──────────
+// IRL/ODI          → 1 año
+// Cursos           → 1 año desde emisión del certificado
+// Exámenes ACHS    → la IA lee la fecha del cert y calcula según tipo:
+//   Preocupacional / Periódico / Audiometría / Espirometría → 1 año
+//   Psicosensotécnica / Alcohol-Drogas                      → 1 año
+//   Rx Tórax                                                → 3 años
+//   Aptitud Altitud Geográfica                              → según cert (2 años si no indica)
+//   Aptitud Altura Física                                   → según cert (3 años si no indica)
+// Vacuna Influenza → 1 año
+function calcVencimiento(emision, categoria, campo) {
+  if (!emision) return null;
+  const d = new Date(emision);
+  if (isNaN(d)) return null;
+  const cat = (categoria||'').toLowerCase();
+  const c   = (campo||'').toLowerCase();
+
+  if (cat === 'irl' || c.includes('irl')) {
+    d.setFullYear(d.getFullYear()+1);            // IRL/ODI → 1 año
+  } else if (cat === 'capacitacioncurso' || c.startsWith('cur')) {
+    d.setFullYear(d.getFullYear()+1);            // Cursos → 1 año desde emisión certificado
+  } else if (c.includes('ex5')) {
+    d.setFullYear(d.getFullYear()+3);            // Rx Tórax → 3 años
+  } else if (c.includes('ap3')) {
+    d.setFullYear(d.getFullYear()+3);            // Aptitud Altura Física → 3 años
+  } else if (c.includes('ap2') || c.includes('ex8')) {
+    d.setFullYear(d.getFullYear()+2);            // Altura Geográfica → 2 años
+  } else if (cat === 'examensalud' || c.startsWith('exa')) {
+    d.setFullYear(d.getFullYear()+1);            // Resto exámenes → 1 año desde fecha examen
+  } else if (c.includes('ap4')) {
+    d.setFullYear(d.getFullYear()+1);            // Vacuna influenza → 1 año
+  } else {
+    d.setFullYear(d.getFullYear()+1);            // Default → 1 año
+  }
+
+  return d.toISOString().split('T')[0];
+}
+
+// ── NORMALIZE helper ─────────────────────────────
+function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\s]/g,' ').trim(); }
+
+// ── RESOLVER TRABAJADOR ────────────────────────────
+// Acepta resultado IA + nombre de archivo opcional
+function resolveWorker(result, fileName) {
+  // 1. Por ID directo que retornó la IA
+  if (result && result.trabajador_id && W.find(x=>x.id===result.trabajador_id)) return result.trabajador_id;
+
+  // 2. Por RUT exacto del resultado IA
+  if (result && result.rut_titular) {
+    const rut = result.rut_titular.replace(/[.\s\-]/g,'').toLowerCase();
+    const m = W.find(w => w.rut.replace(/[.\s\-]/g,'').toLowerCase() === rut);
+    if (m) return m.id;
+  }
+
+  // 3. Buscar en titular IA O en nombre de archivo
+  const candidates = [];
+  if (result && result.titular) candidates.push(norm(result.titular));
+  if (fileName) candidates.push(norm(fileName.replace(/\.(pdf|docx?|xlsx?)$/i,'').replace(/^(odi|irl|examen|cert|acta|doc)\s*/i,'')));
+
+  for (const texto of candidates) {
+    if (!texto) continue;
+    let bestId = null, bestScore = 0;
+    W.forEach(w => {
+      const wn = norm(w.n);
+      // Dividir nombre del trabajador en partes (nombre + apellidos)
+      const wnParts = wn.split(/\s+/).filter(p=>p.length>2);
+      // Dividir texto buscado en partes
+      const txtParts = texto.split(/\s+/).filter(p=>p.length>2);
+      // Score: cuántas partes del trabajador aparecen en el texto O viceversa
+      const score = wnParts.filter(p => txtParts.some(t => t.includes(p) || p.includes(t))).length;
+      if (score > bestScore) { bestScore = score; bestId = w.id; }
+    });
+    if (bestScore >= 1) return bestId;
+  }
+  return null;
+}
+
+// ── RESOLVER CAMPO SEMÁFORO ───────────────────────
+function resolveCampo(result) {
+  // 1. Campo directo de la IA
+  if (result.semaforo_campo && result.semaforo_campo.includes('_')) return result.semaforo_campo;
+
+  // 2. Inferir por categoría
+  const cat = (result.categoria_sso||'').toLowerCase();
+  const tipo = (result.tipo_doc||'').toLowerCase();
+
+  if (cat === 'irl' || tipo.includes('irl') || tipo.includes('odi') || tipo.includes('informaci') && tipo.includes('riesgo')) return 'irl_irl1';
+  if (cat === 'altitudgeografica' || tipo.includes('altitud geo') || tipo.includes('altura geo')) return 'exa_ex8';
+  if (cat === 'altiturafisica'    || tipo.includes('altura f'))  return 'apt_ap3';
+  if (tipo.includes('preocupacional'))  return 'exa_ex1';
+  if (tipo.includes('peri') && tipo.includes('dico')) return 'exa_ex2';
+  if (tipo.includes('audiometr'))       return 'exa_ex3';
+  if (tipo.includes('espirom'))         return 'exa_ex4';
+  if (tipo.includes('rx') || tipo.includes('tórax') || tipo.includes('torax')) return 'exa_ex5';
+  if (tipo.includes('psicosensor') || tipo.includes('visual')) return 'exa_ex6';
+  if (tipo.includes('alcohol') || tipo.includes('droga'))      return 'exa_ex7';
+  if (tipo.includes('permiso') && tipo.includes('altura'))     return 'apt_ap2';
+  if (tipo.includes('influenza') || tipo.includes('vacuna'))   return 'apt_ap4';
+
+  return null;
+}
+
+function autoUpdateSemaforo(result, fechaVencParam, fileName) {
+  if (!result) return;
+
+  const resolvedWid = resolveWorker(result, fileName);
+  const campo       = resolveCampo(result);
+
+  if (!resolvedWid) {
+    showToast('⚠ No se identificó al trabajador · Verifica en Trabajadores y Salud', 'warn');
+    return;
+  }
+
+  // Calcular vencimiento real
+  let fechaVenc = fechaVencParam;
+  if (!fechaVenc || fechaVenc === 'null') {
+    // Calcular desde emisión
+    fechaVenc = calcVencimiento(result.emision, result.categoria_sso, campo);
+  }
+
+  if (!campo) {
+    showToast('⚠ Documento de ' + (W.find(x=>x.id===resolvedWid)?.n.split(' ')[0]||resolvedWid) + ' cargado · Sin campo semáforo identificado', 'warn');
+    return;
+  }
+
+  if (!fechaVenc) {
+    showToast('⚠ No se pudo calcular fecha de vencimiento · Ingresa manualmente', 'warn');
+    return;
+  }
+
+  // Parsear campo → tid + iid
+  const parts = campo.split('_');
+  const tid = parts[0];
+  const iid = parts.slice(1).join('_');
+
+  // Actualizar semáforo
+  setSF(tid, iid, resolvedWid, fechaVenc);
+
+  // Si es IRL → marcar w.irl = true también
+  if (tid === 'irl') {
+    const wi = W.findIndex(x => x.id === resolvedWid);
+    if (wi >= 0) { W[wi].irl = true; save(); }
+  }
+
+  // Guardar vencimiento calculado en docFile si estaba vacío
+  const CAMPO_LABELS = {
+    'exa_ex1':'Preocupacional','exa_ex2':'Periódico Anual','exa_ex3':'Audiometría',
+    'exa_ex4':'Espirometría','exa_ex5':'Rx Tórax','exa_ex6':'Psicosensotécnica',
+    'exa_ex7':'Alcohol/Drogas','exa_ex8':'Altitud Geográfica',
+    'apt_ap2':'Permiso Altura Geog.','apt_ap3':'Altura Física','apt_ap4':'Vacuna Influenza',
+    'irl_irl1':'IRL/ODI'
+  };
+
+  const wname = W.find(x=>x.id===resolvedWid)?.n.split(' ').slice(0,2).join(' ') || resolvedWid;
+  const campoLabel = CAMPO_LABELS[campo] || campo;
+
+  showToast(`🟢 ${wname} · ${campoLabel} · Vence: ${fechaVenc}`, 'ok');
+
+  // Refresh si Trabajadores y Salud está visible
+  if (document.querySelector('#pg-salud.active')) { rWork(); rSalud(); }
+}
+
+// ══════════════════════════════════════════════════
+// PERSISTENCIA
+// ══════════════════════════════════════════════════
+function save(){
+  try{localStorage.setItem('agq26',JSON.stringify({SM,NM,W,CA,CD,SD}));}catch(e){}
+}
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem('agq26')||'{}');
+    if(d.SM)SM=d.SM;if(d.NM)NM=d.NM;
+    if(d.W&&d.W.length===W.length)W=d.W;
+    if(d.CA)CA=d.CA;if(d.CD)CD=d.CD;
+    // MERGE: localStorage overrides only keys that user manually edited
+    // Preloaded SD from code is the baseline, localStorage adds user edits on top
+    if(d.SD) SD=Object.assign({},SD,d.SD);
+  }catch(e){}
+}
+
+// ══════════════════════════════════════════════════
+// GESTIÓN DOCUMENTAL
+// ══════════════════════════════════════════════════
+
+// ── AI CONFIG ──────────────────────────────────────
+const WORKERS_LIST = () => W.map(w => w.n + ' · RUT ' + w.rut).join('\n');
+
+const AI_PROMPT = () => `Eres un asistente SSO experto para AGQ Labs Chile, contrato Caserones-Lundin Mining.
+
+NÓMINA DE TRABAJADORES (compara nombre Y rut para asignar el ID correcto):
+${WORKERS_LIST()}
+
+REGLAS DE VIGENCIA (para calcular "vencimiento" desde la fecha del certificado):
+- IRL / ODI / Acta Información Riesgos → emisión + 1 año
+- Cursos y capacitaciones → emisión del certificado + 1 año
+- Examen Preocupacional, Periódico, Audiometría, Espirometría, Psicosensotécnica, Alcohol/Drogas → fecha del examen + 1 año
+- Rx Tórax → fecha del examen + 3 años
+- Aptitud Altitud Geográfica → fecha certificado + 2 años (o lo que indique el certificado)
+- Aptitud Altura Física → fecha certificado + 3 años (o lo que indique el certificado)
+- Vacuna Influenza → fecha vacuna + 1 año
+
+IMPORTANTE: La fecha de "emision" es la fecha en que se realizó el examen o se firmó el documento. El "vencimiento" lo calculas tú aplicando las reglas anteriores, salvo que el certificado indique explícitamente una fecha de vencimiento diferente.
+
+Responde ÚNICAMENTE con JSON válido, sin texto adicional ni markdown:
+{
+  "tipo_doc": "nombre exacto del documento (ej: Acta IRL, Examen Preocupacional ACHS, Certificado Aptitud Altitud Geográfica, Registro Asistencia Capacitación ART, etc.)",
+  "emision": "fecha de realización/emisión del documento en YYYY-MM-DD. BUSCA bien: fecha del examen, fecha de firma, fecha de elaboración.",
+  "vencimiento": "YYYY-MM-DD calculado según reglas de vigencia de arriba. NO dejes null si tienes la fecha de emisión.",
+  "resumen": "una línea: tipo de doc, trabajador, resultado (Apto/No apto si aplica)",
+  "titular": "nombre completo del trabajador según aparece en el documento",
+  "rut_titular": "RUT del trabajador exactamente como aparece en el documento",
+  "categoria_sso": "IRL | ExamenSalud | AltitudGeografica | AlturaFisica | CapacitacionCurso | EPP | Contrato | E200 | Formulario32 | PlanEmergencia | MatrizIPERO | RESST | PoliticaSST | PlanSSO | Otro",
+  "semaforo_campo": "campo del semáforo a actualizar. Elige UNO: exa_ex1 (preocupacional) | exa_ex2 (periódico anual) | exa_ex3 (audiometría) | exa_ex4 (espirometría) | exa_ex5 (Rx tórax) | exa_ex6 (psicosensotécnica/visual) | exa_ex7 (alcohol/drogas) | exa_ex8 (aptitud altitud geográfica) | apt_ap2 (permiso altura geográfica) | apt_ap3 (aptitud altura física) | apt_ap4 (vacuna influenza) | irl_irl1 (IRL/ODI) | cur_cs1 (5 Reglas de Oro) | cur_cs2 (Reglamento Interno) | cur_cs3 (IRL/ODI curso) | cur_cs4 (Manejo Defensivo) | cur_cs5 (Trabajo Altura Geog.) | null",
+  "trabajador_id": "ID del trabajador (W1-W11) comparando nombre y RUT con la nómina. Sé preciso. null si el doc no es de un trabajador específico.",
+  "confianza": "alta | media | baja"
+}`;
+
+// ── TOAST NOTIFICATIONS ────────────────────────────
+function showToast(msg, type='ok') {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.style.cssText = `position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;max-width:380px`;
+    document.body.appendChild(t);
+  }
+  const item = document.createElement('div');
+  const bg = type==='err' ? '#FEF2F2' : type==='warn' ? '#FFFBEB' : '#F0FDF4';
+  const border = type==='err' ? '#FCA5A5' : type==='warn' ? '#FDE047' : '#86EFAC';
+  const color  = type==='err' ? '#991B1B' : type==='warn' ? '#92400E' : '#166534';
+  item.style.cssText = `background:${bg};border:1px solid ${border};color:${color};padding:10px 14px;border-radius:8px;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.12);animation:slideIn .2s ease`;
+  item.textContent = msg;
+  t.appendChild(item);
+  setTimeout(() => item.remove(), 5000);
+}
+
+// ── AI DOCUMENT ANALYSIS ──────────────────────────
+async function analyzeDocWithAI(base64, mimeType, fileName) {
+  const isImage = mimeType.startsWith('image/');
+  const isPDF   = mimeType === 'application/pdf';
+  if (!isImage && !isPDF) return null;
+
+  const msgContent = isImage
+    ? [{ type:'image', source:{ type:'base64', media_type:mimeType, data:base64 }}, { type:'text', text:AI_PROMPT() }]
+    : [{ type:'document', source:{ type:'base64', media_type:'application/pdf', data:base64 }}, { type:'text', text:AI_PROMPT() }];
+
+  const apiKey = getApiKey();
+  if(!apiKey){
+    showToast('⚠ Configura tu API Key primero en Gestión Documental','warn');
+    return null;
+  }
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{ 'Content-Type':'application/json', 'x-api-key': apiKey, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' },
+    body: JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:1000, messages:[{ role:'user', content:msgContent }] })
+  });
+  const data = await resp.json();
+  const text = data.content?.map(b=>b.text||'').join('') || '';
+  const match = text.match(/\{[\s\S]*\}/);
+  return match ? JSON.parse(match[0]) : null;
+}
+
+// ── DROPZONE ───────────────────────────────────────
+function dzOver(e) {
+  e.preventDefault();
+  const dz = document.getElementById('drop-zone');
+  dz.style.borderColor = '#2563EB';
+  dz.style.background = 'linear-gradient(135deg,#DBEAFE,#DCFCE7)';
+  dz.style.transform = 'scale(1.01)';
+  document.getElementById('dz-icon').textContent = '📥';
+  document.getElementById('dz-title').textContent = '¡Suelta aquí!';
+}
+function dzLeave(e) {
+  e.preventDefault();
+  const dz = document.getElementById('drop-zone');
+  dz.style.borderColor = '#93C5FD';
+  dz.style.background = 'linear-gradient(135deg,#EFF6FF,#F0FDF4)';
+  dz.style.transform = 'scale(1)';
+  document.getElementById('dz-icon').textContent = '📄';
+  document.getElementById('dz-title').textContent = 'Arrastra el documento aquí';
+}
+function dzDrop(e) {
+  e.preventDefault();
+  dzLeave(e);
+  const files = Array.from(e.dataTransfer.files);
+  if (files.length) processFiles(files);
+}
+
+// ── BULK UPLOAD ────────────────────────────────────
+async function bulkUpload(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+  processFiles(files);
+  input.value = '';
+}
+
+async function processFiles(files) {
+  // Check API key first
+  if(!getApiKey()){
+    const panel = document.getElementById('ai-panel');
+    panel.style.display = 'block';
+    panel.innerHTML = `<div style="background:#FFF7ED;border:1.5px solid #FED7AA;border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:16px">
+      <div style="font-size:32px">🔑</div>
+      <div>
+        <div style="font-size:14px;font-weight:700;color:#92400E;margin-bottom:6px">Primero configura tu API Key</div>
+        <div style="font-size:12px;color:#B45309;line-height:1.6">
+          1. Ve a <strong>console.anthropic.com</strong> → inicia sesión → API Keys<br>
+          2. Crea una key nueva → cópiala<br>
+          3. Pégala en el campo naranja de arriba y haz clic en "Guardar ✓"<br>
+          4. Vuelve a subir el documento
+        </div>
+      </div>
+    </div>`;
+    return;
+  }
+  // Show AI panel
+  const panel = document.getElementById('ai-panel');
+  panel.style.display = 'block';
+  panel.innerHTML = `
+    <div style="background:#fff;border:1px solid #BFDBFE;border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08)">
+      <div style="background:linear-gradient(135deg,#1E40AF,#1D4ED8);padding:16px 20px;display:flex;align-items:center;gap:12px">
+        <div style="width:36px;height:36px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px">🤖</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:#fff">Claude está leyendo ${files.length} documento(s)...</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:2px">Extrayendo tipo, titular, fechas de emisión y vencimiento</div>
+        </div>
+      </div>
+      <div id="bulk-progress" style="padding:16px 20px;display:flex;flex-direction:column;gap:10px"></div>
+      <div id="confirm-section" style="display:none"></div>
+    </div>`;
+
+  const progress = document.getElementById('bulk-progress');
+
+  for (const file of files) {
+    const rowId = 'bp-' + file.name.replace(/[^a-z0-9]/gi,'_');
+    progress.insertAdjacentHTML('beforeend', `<div id="${rowId}" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px">
+      <div style="width:32px;height:32px;border-radius:8px;background:#EFF6FF;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📄</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;font-weight:600;color:#1E293B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${file.name}</div>
+        <div id="${rowId}-status" style="font-size:11px;color:#64748B;margin-top:2px;display:flex;align-items:center;gap:6px">
+          <div style="width:12px;height:12px;border:2px solid #3B82F6;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite"></div>
+          Analizando con IA...
+        </div>
+      </div>
+      <div id="${rowId}-badge" style="flex-shrink:0"></div>
+    </div>`);
+
+    try {
+      const dataUrl = await readFileAsDataUrl(file);
+      const base64  = dataUrl.split(',')[1];
+      document.getElementById(rowId+'-status').textContent = 'Analizando con IA...';
+      document.getElementById(rowId+'-status').style.color = 'var(--te)';
+
+      const result = await analyzeDocWithAI(base64, file.type, file.name);
+
+      // Calcular vencimiento final
+      const vf = (result?.vencimiento && result.vencimiento !== 'null')
+        ? result.vencimiento
+        : calcVencimiento(result?.emision, result?.categoria_sso, result?.semaforo_campo);
+
+      // Resolver trabajador y campo semáforo SIEMPRE
+      const resolvedWid   = resolveWorker(result, file.name);
+      const resolvedCampo = result ? resolveCampo(result)  : null;
+
+      // Guardar en docFiles
+      const matchId = findBestDocMatch(file.name, result?.tipo_doc || '');
+      const storeId = matchId || ('unmatched_'+Date.now()+'_'+Math.random().toString(36).slice(2,6));
+
+      docFiles[storeId] = {
+        name: file.name, size: file.size, type: file.type,
+        dataUrl, uploadDate: new Date().toISOString().split('T')[0],
+        vencimiento: vf || '',
+        emision: result?.emision && result.emision !== 'null' ? result.emision : '',
+        aiSummary: result?.resumen || '', aiDocType: result?.tipo_doc || '',
+        aiConfidence: result?.confianza || '', aiResult: result,
+        titular: result?.titular || '', workerId: resolvedWid || '',
+        unmatched: !matchId
+      };
+
+      // Mostrar resultado en UI
+      const wname = resolvedWid ? (W.find(x=>x.id===resolvedWid)?.n.split(' ').slice(0,2).join(' ')||'') : (result?.titular||'');
+      if (resolvedWid && resolvedCampo) {
+        document.getElementById(rowId+'-status').innerHTML =
+          `<span style="color:#166534;font-weight:600">✅ ${result?.tipo_doc||'Documento SSO'} · 👤 ${wname}</span>`;
+        document.getElementById(rowId+'-badge').innerHTML =
+          `<span style="background:#DCFCE7;color:#166534;border:1px solid #86EFAC;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700">${vf?'Vence: '+vf:'Sin vencimiento'}</span>`;
+        document.getElementById(rowId).style.borderColor = '#86EFAC';
+        document.getElementById(rowId).style.background = '#F0FDF4';
+        // ── ACTUALIZAR SEMÁFORO ──
+        autoUpdateSemaforo(result, vf, file.name);
+      } else if (resolvedWid && !resolvedCampo) {
+        document.getElementById(rowId+'-status').innerHTML =
+          `<span style="color:#166534;font-weight:600">✅ ${result?.tipo_doc||'Documento SSO'} · 👤 ${wname}</span>`;
+        document.getElementById(rowId+'-badge').innerHTML =
+          `<span style="background:#FEF3C7;color:#B45309;border:1px solid #FDE68A;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700">Campo semáforo no identificado</span>`;
+        document.getElementById(rowId).style.borderColor = '#FDE68A';
+        document.getElementById(rowId).style.background = '#FFFBEB';
+        autoUpdateSemaforo(result, vf, file.name);
+      } else {
+        docFiles[storeId].unmatched = true;
+        document.getElementById(rowId+'-status').innerHTML =
+          `<span style="color:#B45309;font-weight:600">⚠ Trabajador no identificado · ${result?.tipo_doc||''}</span>`;
+        document.getElementById(rowId+'-badge').innerHTML =
+          `<span style="background:#FEF3C7;color:#B45309;border:1px solid #FDE68A;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700">Asignar manual</span>`;
+        document.getElementById(rowId).style.borderColor = '#FDE68A';
+        document.getElementById(rowId).style.background = '#FFFBEB';
+      }
+    } catch(err) {
+      document.getElementById(rowId+'-status').innerHTML =
+        `<span style="color:#DC2626">❌ Error al procesar</span>`;
+      document.getElementById(rowId).style.borderColor = '#FCA5A5';
+      document.getElementById(rowId).style.background = '#FEF2F2';
+    }
+  }
+
+  saveDocFiles();
+  // Add unmatched docs to UI
+  renderUnmatched();
+  rDocs();
+
+  // Show confirm/summary section
+  const allResults = Object.entries(docFiles).filter(([k,v])=>v.uploadDate===new Date().toISOString().split('T')[0]);
+  const confirmSection = document.getElementById('confirm-section');
+  if (confirmSection) {
+    const matched = allResults.filter(([k,v])=>!v.unmatched).length;
+    const unmatched = allResults.filter(([k,v])=>v.unmatched).length;
+    confirmSection.style.display = 'block';
+    confirmSection.innerHTML = `
+      <div style="padding:16px 20px;border-top:1px solid #E2E8F0;display:flex;align-items:center;justify-content:space-between;background:#F8FAFC">
+        <div style="display:flex;gap:16px">
+          <span style="font-size:12px;color:#166534;font-weight:600">✅ ${matched} documento(s) archivados · Semáforos actualizados automáticamente</span>
+          ${unmatched?`<span style="font-size:12px;color:#B45309;font-weight:600">⚠ ${unmatched} requiere(n) asignación manual</span>`:''}
+        </div>
+        <button onclick="document.getElementById('ai-panel').style.display='none'" style="font-size:11px;color:#64748B;background:none;border:1px solid #CBD5E1;border-radius:6px;padding:5px 12px;cursor:pointer">
+          Cerrar panel
+        </button>
+      </div>`;
+  }
+}
+
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload  = e => resolve(e.target.result);
+    r.onerror = () => reject(new Error('Error leyendo archivo'));
+    r.readAsDataURL(file);
+  });
+}
+
+// Find best document slot matching the file
+function findBestDocMatch(fileName, aiType) {
+  const fn = fileName.toLowerCase();
+  const at = (aiType||'').toLowerCase();
+  const cats = getDocCats();
+  let bestId = null, bestScore = 0;
+
+  const keywords = {
+    'preocupacional': ['d070','d071'], 'periodico': ['d071'], 'audiometria': ['d072'],
+    'espirometria': ['d072'], 'psicosensotecnica': ['ex6'], 'achs': ['d072'],
+    'contrato': ['d050'], 'e-200': ['d051'], 'e200': ['d051'],
+    'formulario 32': ['d073'], 'form 32': ['d073'],
+    'reglamento interno': ['d020'], 'resst': ['d020','d022'],
+    'politica sst': ['d003'], 'politica': ['d003'],
+    'plan sso': ['d001'], 'programa sso': ['d002'],
+    'ipero': ['d030'], 'frm': ['d031'], 'autodiagnóstico': ['d031','d022'],
+    'tarjeta preventiva': ['d052'], 'epp': ['d054'],
+    'irl': ['d053'], 'odi': ['d053'],
+    'emergencia': ['d040'], 'simulacro': ['d041'],
+    'capacitacion': ['d060','d061'], 'capacitación': ['d060','d061'],
+    'art ': ['d062'], 'sbc': ['d001'],
+    'certificado vigencia': ['d004'], 'sii': ['d004'],
+    'simin': ['d024'],
+  };
+
+  for (const [kw, ids] of Object.entries(keywords)) {
+    if (fn.includes(kw) || at.includes(kw)) {
+      ids.forEach(id => {
+        const score = kw.length;
+        if (score > bestScore) { bestScore = score; bestId = id; }
+      });
+    }
+  }
+
+  // If still no match, look at all doc names
+  if (!bestId) {
+    cats.forEach(cat => cat.docs.forEach(doc => {
+      const dn = doc.name.toLowerCase();
+      const words = dn.split(/\s+/).filter(w=>w.length>4);
+      let score = 0;
+      words.forEach(w => { if(fn.includes(w)||at.includes(w)) score++; });
+      if (score > bestScore) { bestScore = score; bestId = doc.id; }
+    }));
+  }
+
+  return bestScore > 0 ? bestId : null;
+}
+
+function renderUnmatched() {
+  const unmatched = Object.entries(docFiles).filter(([k,v])=>v.unmatched);
+  if (!unmatched.length) return;
+
+  const cats = getDocCats();
+  let html = `<div style="background:#FFFBEB;border:1px solid #FDE047;border-radius:10px;padding:14px 18px;margin-bottom:18px">
+    <div style="font-size:13px;font-weight:700;color:#92400E;margin-bottom:10px">⚠ ${unmatched.length} documento(s) no asignados automáticamente — selecciona la categoría manualmente</div>
+    <div style="display:flex;flex-direction:column;gap:8px">`;
+
+  unmatched.forEach(([tempId, f]) => {
+    html += `<div style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:7px;padding:8px 12px;border:1px solid var(--bo)">
+      <span style="font-size:11px;font-weight:600;color:var(--tx);flex:1">📄 ${f.name}</span>
+      <span style="font-size:10px;color:var(--te)">${f.aiDocType||'Tipo no detectado'}</span>
+      <span style="font-size:10px;color:var(--mu)">${f.vencimiento?'Venc: '+f.vencimiento:''}</span>
+      <select onchange="assignUnmatched('${tempId}',this.value)" style="border:1px solid var(--bo);border-radius:5px;padding:4px 8px;font-size:11px;font-family:'DM Sans',sans-serif">
+        <option value="">— Seleccionar documento —</option>
+        ${cats.map(cat=>`<optgroup label="${cat.name}">${cat.docs.map(d=>`<option value="${d.id}">${d.name}</option>`).join('')}</optgroup>`).join('')}
+      </select>
+      <button onclick="deleteDoc('${tempId}')" style="padding:4px 8px;border-radius:5px;border:1px solid #FCA5A5;background:#FEF2F2;font-size:10px;cursor:pointer;color:#991B1B">🗑</button>
+    </div>`;
+  });
+
+  html += '</div></div>';
+  document.getElementById('bulk-result').insertAdjacentHTML('beforeend', html);
+}
+
+function assignUnmatched(tempId, docId) {
+  if (!docId) return;
+  const f = docFiles[tempId];
+  if (!f) return;
+  delete f.unmatched;
+  docFiles[docId] = { ...f };
+  delete docFiles[tempId];
+  saveDocFiles();
+  document.getElementById('bulk-result').innerHTML = '';
+  rDocs();
+  showToast('✅ Documento asignado correctamente');
+}
+
+// ── DOC CATS ────────────────────────────────────────
+// Categorías predefinidas con documentos SSO requeridos por Caserones
+const DOC_CATS_DEFAULT = [
+  { id:'dc1', ic:'🏢', name:'Documentos Corporativos AGQ Labs', docs:[
+    {id:'d001', name:'Plan SSO 2026',                          desc:'Plan de Seguridad y Salud Ocupacional AGQ Labs – Caserones', req:true},
+    {id:'d002', name:'Programa SSO 2026',                     desc:'Programa anual de actividades SSO', req:true},
+    {id:'d003', name:'Política SST',                          desc:'Política de Seguridad y Salud en el Trabajo firmada', req:true},
+    {id:'d004', name:'Registro constitución empresa',         desc:'Escritura o documentos legales de AGQ Labs', req:false},
+    {id:'d005', name:'Certificado vigencia (SII/Registro)',   desc:'Certificado de inicio de actividades o vigencia', req:false},
+  ]},
+  { id:'dc2', ic:'⚖', name:'Requisitos Legales', docs:[
+    {id:'d010', name:'DS N°44 – Reglamento Seguridad Minera', desc:'Decreto Supremo N°44 vigente', req:true},
+    {id:'d011', name:'DS N°132 – Reglamento Minería',         desc:'Decreto Supremo N°132 vigente', req:true},
+    {id:'d012', name:'DS N°594 – Condiciones Sanitarias',     desc:'DS N°594 sobre condiciones sanitarias en el trabajo', req:true},
+    {id:'d013', name:'Autoevaluación Legal (DS 44/132/594)',  desc:'Checklist de cumplimiento legal firmado y fechado', req:true},
+    {id:'d014', name:'Plan de cierre de brechas legales',     desc:'Plan de acción para brecha identificada', req:false},
+  ]},
+  { id:'dc3', ic:'📋', name:'RESST y Caserones', docs:[
+    {id:'d020', name:'Reglamento RESST Caserones',            desc:'Reglamento Especial EECC vigente entregado por Caserones', req:true},
+    {id:'d021', name:'Acuse recibo RESST (firmado)',          desc:'Registro de recepción y aceptación del RESST', req:true},
+    {id:'d022', name:'Autodiagnóstico RESST abreviado',       desc:'Circular 196-2025 – Autodiagnóstico de Protocolos', req:true},
+    {id:'d023', name:'Lista Chequeo Reunión de Arranque',     desc:'RE-DSSO-SSGRH-018 firmado', req:true},
+    {id:'d024', name:'Número SIMIN (ficha en sistema)',       desc:'Número de ficha en plataforma SIMIN Caserones', req:true},
+  ]},
+  { id:'dc4', ic:'🛡', name:'FRM y Controles Críticos', docs:[
+    {id:'d030', name:'Matriz IPERO',                          desc:'Identificación de Peligros y Evaluación de Riesgos actualizada', req:true},
+    {id:'d031', name:'Autodiagnóstico FRM',                   desc:'Autodiagnóstico controles críticos FRM + plan de acción', req:true},
+    {id:'d032', name:'Estándares FRM aplicables',             desc:'Estándares FRM de Caserones recibidos y firmados', req:true},
+    {id:'d033', name:'Registros verificación FRM mensual',    desc:'Registros mensuales de verificación de controles', req:true},
+  ]},
+  { id:'dc5', ic:'🚨', name:'Emergencias', docs:[
+    {id:'d040', name:'Plan/Procedimiento de Emergencias',     desc:'Plan de emergencias AGQ Labs incl. terrenos remotos', req:true},
+    {id:'d041', name:'Programa de simulacros',                desc:'Programa y registros de simulacros realizados', req:true},
+    {id:'d042', name:'Nómina brigada de emergencias',         desc:'Lista de brigadistas designados', req:true},
+    {id:'d043', name:'Registros capacitación emergencias',    desc:'Listas de asistencia capacitación en emergencias', req:true},
+  ]},
+  { id:'dc6', ic:'👷', name:'Trabajadores y Contratos', docs:[
+    {id:'d050', name:'Contratos de trabajo vigentes',         desc:'Contratos de todos los trabajadores del contrato', req:true},
+    {id:'d051', name:'Nómina de trabajadores (E-200)',        desc:'Formulario E-200 mensual ACHS actualizado', req:true},
+    {id:'d052', name:'Tarjetas preventivas entregadas',       desc:'Registro de entrega tarjeta preventiva a cada trabajador', req:true},
+    {id:'d053', name:'IRL / ODI firmados',                    desc:'Registros de difusión del IRL por cargo', req:true},
+    {id:'d054', name:'Entrega EPP (registro firmado)',        desc:'Acta de entrega de equipos de protección personal', req:true},
+  ]},
+  { id:'dc7', ic:'🎓', name:'Capacitaciones', docs:[
+    {id:'d060', name:'Plan de capacitación 2026',             desc:'Programa anual de capacitaciones aprobado', req:true},
+    {id:'d061', name:'Listas de asistencia capacitaciones',   desc:'Todas las listas de asistencia firmadas', req:true},
+    {id:'d062', name:'Registros ART (Análisis Riesgo)',       desc:'ARTs firmados por supervisores y trabajadores', req:true},
+    {id:'d063', name:'Certificados externos (si aplica)',     desc:'Certificados de cursos externos (primeros auxilios, etc.)', req:false},
+  ]},
+  { id:'dc8', ic:'🩺', name:'Salud Ocupacional', docs:[
+    {id:'d070', name:'Exámenes preocupacionales',             desc:'Resultados exámenes de todos los trabajadores', req:true},
+    {id:'d071', name:'Exámenes periódicos anuales',           desc:'Exámenes periódicos al día', req:true},
+    {id:'d072', name:'Certificado afiliación ACHS',           desc:'Certificado de afiliación y cotización al día', req:true},
+    {id:'d073', name:'Formulario 32 mensual (ACHS)',          desc:'Formulario 32 mensual enviado a Caserones', req:true},
+    {id:'d074', name:'Protocolos MINSAL implementados',       desc:'PLANESI, PREXOR, TMERT u otros según evaluación', req:false},
+    {id:'d075', name:'Informes indicadores salud/higiene',    desc:'Reportes mensuales enviados al enlace DSSO', req:true},
+  ]},
+  { id:'dc9', ic:'📊', name:'Registros Mensuales', docs:[
+    {id:'d080', name:'Informe SSO mensual',                   desc:'Informe mensual de cumplimiento enviado a Caserones', req:true},
+
+    {id:'d082', name:'Reporte Hipo Hazard (mensual)',         desc:'Reporte de peligros alto potencial en plataforma Caserones', req:true},
+    {id:'d083', name:'Investigación de incidentes (si aplica)',desc:'Informes de investigación cuando corresponda', req:false},
+    {id:'d084', name:'Lecciones aprendidas y alertas',        desc:'Registros de difusión de lecciones aprendidas/alertas', req:false},
+  ]},
+];
+
+// docFiles: { docId: { name, size, type, dataUrl, uploadDate, vencimiento } }
+let docFiles = {
+  // Percy Ariel Rojas González · RUT 16.873.562-6
+  // Certificados ACHS emitidos 05/02/2026 · Centro Asistencial Copiapó
+  // ── LUIS FELIPE PUEBLA GENERAL (W11) – Documentos ACHS Feb 2026 ──
+  'dLF01': {
+    name:'E-200 Enero 2026 – SERNAGEOMIN', uploadDate:'2026-02-03',
+    vencimiento:'2026-02-28', emision:'2026-02-03', dataUrl:null,
+    aiDocType:'Declaración Accidentabilidad SERNAGEOMIN', aiConfidence:99,
+    aiSummary:'E-200 Enero 2026. AGQ Chile SA, Faena Caserones – Planta Concentradora. 11 trabajadores, 0 accidentes. Firmado Luis Felipe Puebla General (APR).',
+    titular:'AGQ Chile SA', categoria:'Registros Mensuales'
+  },
+  'dLF02': {
+    name:'Informe Técnico Sílice 111384239 – ACHS', uploadDate:'2026-02-10',
+    vencimiento:null, emision:'2026-02-10', dataUrl:null,
+    aiDocType:'Identificación Peligro Sílice', aiConfidence:99,
+    aiSummary:'IP Sílice ID 111384239. Conclusión: Sin exposición a sílice en centro de trabajo AGQ Faena Caserones. Firmado Pamela Vilches (ACHS) y Luis Puebla (APR).',
+    titular:'AGQ Chile SA', categoria:'Salud Ocupacional'
+  },
+  'dLF03': {
+    name:'Minuta AOA ACHS ID 11384239 – 10/02/2026', uploadDate:'2026-02-11',
+    vencimiento:null, emision:'2026-02-10', dataUrl:null,
+    aiDocType:'Asesoría Organismo Administrador', aiConfidence:99,
+    aiSummary:'AOA Remota 10/02/2026. Tema: Sílice SIL04. Acuerdo: actualización identificación peligro sílice sin exposición. Recibido conforme Luis Puebla APR.',
+    titular:'AGQ Chile SA', categoria:'Salud Ocupacional'
+  },
+  'dLF04': {
+    name:'Cert. Evaluación Salud – Luis Puebla – Básico (Folio 0007143557)', uploadDate:'2026-02-20',
+    vencimiento:'2028-02-20', emision:'2026-02-20', dataUrl:null,
+    aiDocType:'Certificado Evaluación Laboral de Salud ACHS', aiConfidence:99,
+    aiSummary:'Folio 0007143557. Luis Puebla General RUT 15634024-3. Riesgo: Básica sin riesgo. Apto. Vence 20/02/2028. Dr. Bastian Campos.',
+    titular:'Luis Puebla General', categoria:'Salud Ocupacional'
+  },
+  'dLF05': {
+    name:'Cert. Evaluación Salud – Luis Puebla – Altura Física (Folio 0007143558)', uploadDate:'2026-02-20',
+    vencimiento:'2028-02-20', emision:'2026-02-20', dataUrl:null,
+    aiDocType:'Certificado Evaluación Laboral de Salud ACHS', aiConfidence:99,
+    aiSummary:'Folio 0007143558. Luis Puebla General. Riesgo: Trabajo en altura física sobre 1,8 m. Apto. Vence 20/02/2028. Dr. Bastian Campos.',
+    titular:'Luis Puebla General', categoria:'Salud Ocupacional'
+  },
+  'dLF06': {
+    name:'Cert. Evaluación Salud – Luis Puebla – Altitud Geográfica (Folio 0007143700)', uploadDate:'2026-02-20',
+    vencimiento:'2028-02-20', emision:'2026-02-20', dataUrl:null,
+    aiDocType:'Certificado Evaluación Laboral de Salud ACHS', aiConfidence:99,
+    aiSummary:'Folio 0007143700. Luis Puebla General. Riesgo: Altitud geográfica 3.000–5.500 m.s.n.m. Apto. Vence 20/02/2028. Dr. Eduardo Bravo.',
+    titular:'Luis Puebla General', categoria:'Salud Ocupacional'
+  },
+  'd070': {
+    name:'0007096328_Percy_Rojas_AltitudGeografica.pdf',
+    size:0, type:'application/pdf', dataUrl:null,
+    uploadDate:'2026-02-05', vencimiento:'2027-02-04',
+    emision:'2026-02-05',
+    aiSummary:'Cert. Evaluación Laboral – Altitud Geográfica esporádica. Apto.',
+    aiDocType:'Certificado Evaluación Laboral de Salud ACHS',
+    aiConfidence:'alta', titular:'Percy Ariel Rojas González',
+    aiResult:{tipo_doc:'Certificado Evaluación Laboral ACHS',emision:'2026-02-05',vencimiento:'2027-02-04',confianza:'alta'}
+  },
+  'd071': {
+    name:'0007096329_Percy_Rojas_Basica_0007096330_AlturaFisica.pdf',
+    size:0, type:'application/pdf', dataUrl:null,
+    uploadDate:'2026-02-05', vencimiento:'2029-02-04',
+    emision:'2026-02-05',
+    aiSummary:'Cert. Evaluación Laboral – Básica + Altura Física. Apto. Vence 2029.',
+    aiDocType:'Certificado Evaluación Laboral de Salud ACHS',
+    aiConfidence:'alta', titular:'Percy Ariel Rojas González',
+    aiResult:{tipo_doc:'Certificado Evaluación Laboral ACHS',emision:'2026-02-05',vencimiento:'2029-02-04',confianza:'alta'}
+  },
+  'd072': {
+    name:'0007096328_Percy_Rojas_ResumenEvaluaciones+TestVisual.pdf',
+    size:0, type:'application/pdf', dataUrl:null,
+    uploadDate:'2026-02-05', vencimiento:'2027-02-04',
+    emision:'2026-02-04',
+    aiSummary:'Resumen Evaluaciones: ECG, Rx Tórax, Test Visual, Lab. Drogas. Todo Normal.',
+    aiDocType:'Resumen de Evaluaciones Laborales ACHS',
+    aiConfidence:'alta', titular:'Percy Ariel Rojas González',
+    aiResult:{tipo_doc:'Resumen Evaluaciones Laborales',emision:'2026-02-04',vencimiento:'2027-02-04',confianza:'alta'}
+  },
+
+  // ── RODRIGO ALBERTO ÁNGEL ARAYA W2 ──────────────────────────────
+  dW2_IRL01: {
+    name:'ODI_Rodrigo_Angel.pdf',
+    uploadDate:'2025-03-26',
+    emision:'2025-03-26',
+    vencimiento:'',
+    aiDocType:'Acta IRL - Información de Riesgos Laborales',
+    aiConfidence:'alta',
+    aiSummary:'Acta IRL Art.15 D.S.44 · Código IT-627/0 · Rodrigo Ángel Araya · RUT 13.748.793-4 · Supervisor · Área Minería · Contrato 5200000130 Caserones · Firmado 26-03-2025',
+    titular:'Rodrigo Alberto Ángel Araya',
+    categoria:'IRL',
+    workerId:'W2',
+    aiResult:{tipo_doc:'Acta IRL Art.15 D.S.44',emision:'2025-03-26',vencimiento:null,confianza:'alta'}
+  },
+};
+let docCats  = null; // loaded from storage or default
+
+function getDocCats() {
+  if (!docCats) docCats = JSON.parse(JSON.stringify(DOC_CATS_DEFAULT));
+  return docCats;
+}
+
+function docSemClass(doc) {
+  const f = docFiles[doc.id];
+  if (!f) return 'dsgr';
+  if (!f.vencimiento) return 'dsv'; // has file, no expiry = ok
+  const days = (new Date(f.vencimiento) - new Date()) / 864e5;
+  if (days < 0)   return 'dsrr';
+  if (days <= 60) return 'dsaw';
+  return 'dsv';
+}
+function docSemIco(doc) {
+  const f = docFiles[doc.id];
+  if (!f) return '—';
+  const c = docSemClass(doc);
+  return c==='dsv'?'✓':c==='dsaw'?'!':'✗';
+}
+function docDiasBadge(doc) {
+  const f = docFiles[doc.id];
+  if (!f) return '<span class="dias-badge db-none">Sin cargar</span>';
+  if (!f.vencimiento) return '<span class="dias-badge db-ok">Sin vencimiento</span>';
+  const days = Math.round((new Date(f.vencimiento) - new Date()) / 864e5);
+  if (days < 0)   return `<span class="dias-badge db-late">Vencido hace ${Math.abs(days)}d</span>`;
+  if (days <= 60) return `<span class="dias-badge db-warn">Vence en ${days}d</span>`;
+  return `<span class="dias-badge db-ok">Vigente (${days}d)</span>`;
+}
+
+function rDocs() {
+  // Init API key banner state
+  if(document.getElementById('apikey-banner')) initApiKeyBanner();
+  const cats = getDocCats();
+  // KPI
+  let total=0, loaded=0, expired=0, expiring=0;
+  cats.forEach(cat => cat.docs.forEach(doc => {
+    total++;
+    const f = docFiles[doc.id];
+    if (f) {
+      loaded++;
+      const c = docSemClass(doc);
+      if (c==='dsrr') expired++;
+      else if (c==='dsaw') expiring++;
+    }
+  }));
+  const pending = total - loaded;
+  document.getElementById('doc-kpi').innerHTML = `
+    <div class="kc kt"><div class="kla">Total Documentos</div><div class="kv" style="color:var(--pu)">${total}</div><div class="ksu">requeridos</div></div>
+    <div class="kc ko"><div class="kla">Cargados / Vigentes</div><div class="kv" style="color:var(--gr)">${loaded}</div><div class="ksu">${Math.round(loaded/total*100)}% completado</div></div>
+    <div class="kc kp"><div class="kla">Sin Cargar</div><div class="kv" style="color:var(--am)">${pending}</div><div class="ksu">pendientes de carga</div></div>
+    <div class="kc kl"><div class="kla">Vencidos / Por Vencer</div><div class="kv" style="color:var(--re)">${expired+expiring}</div><div class="ksu">${expired} vencidos · ${expiring} por vencer</div></div>`;
+
+  // Categories
+  let html = '';
+  cats.forEach((cat, ci) => {
+    const catDone  = cat.docs.filter(d => docFiles[d.id]).length;
+    const catExp   = cat.docs.filter(d => docSemClass(d)==='dsrr').length;
+    const catWarn  = cat.docs.filter(d => docSemClass(d)==='dsaw').length;
+    const badgeBg  = catExp>0?'#FEE2E2':catWarn>0?'#FEF9C3':'#F0FDF4';
+    const badgeFg  = catExp>0?'#991B1B':catWarn>0?'#92400E':'#166534';
+    const badgeTx  = catExp>0?`${catExp} vencido(s)`:catWarn>0?`${catWarn} por vencer`:`${catDone}/${cat.docs.length} cargados`;
+
+    html += `<div class="doc-cat">
+      <div class="doc-cat-h" onclick="togDocCat('dcat${ci}')">
+        <span class="doc-cat-ic">${cat.ic}</span>
+        <span class="doc-cat-name">${cat.name}</span>
+        <span class="doc-cat-badge" style="background:${badgeBg};color:${badgeFg}">${badgeTx}</span>
+        <button class="doc-add-btn" onclick="event.stopPropagation();addDocRow(${ci})" style="margin-left:8px">+ Agregar documento</button>
+        <span style="font-size:13px;margin-left:6px;color:var(--mu)" id="dtog${ci}">▼</span>
+      </div>
+      <div id="dcat${ci}">
+        <table class="dtbl">
+          <thead><tr>
+            <th style="width:28px" class="tc">Est.</th>
+            <th>Documento</th>
+            <th style="width:90px" class="tc">Obligatorio</th>
+            <th style="width:170px">Archivo Cargado</th>
+            <th style="width:120px" class="tc">Fecha Vencimiento</th>
+            <th style="width:130px" class="tc">Estado</th>
+            <th style="width:80px" class="tc">Acciones</th>
+          </tr></thead>
+          <tbody>`;
+
+    cat.docs.forEach((doc, di) => {
+      const f   = docFiles[doc.id];
+      const sc  = docSemClass(doc);
+      const sic = docSemIco(doc);
+      const hasFile = !!f;
+      const ucls = hasFile ? (sc==='dsrr'?'expired':sc==='dsaw'?'expiring':'has-file') : '';
+
+      html += `<tr id="drow-${doc.id}">
+        <td class="tc"><div class="doc-sem ${sc}" title="${hasFile?'Documento cargado':'Sin cargar'}">${sic}</div></td>
+        <td>
+          <div class="doc-name-cell">${doc.name}${doc.req?'<span style="color:var(--re);margin-left:4px">*</span>':''}</div>
+          <div class="doc-desc">${doc.desc}</div>
+          ${f?.aiSummary ? `<div style="font-size:10px;color:var(--te);margin-top:3px;display:flex;align-items:center;gap:4px"><span>🤖</span><span>${f.aiSummary}</span>${f.aiConfidence?`<span style="background:#EFF6FF;color:#1E40AF;font-size:9px;font-weight:600;padding:1px 5px;border-radius:10px">${f.aiConfidence}</span>`:''}</div>`:''}
+          ${f?.titular ? `<div style="font-size:10px;color:var(--mu);margin-top:2px">👤 ${f.titular}</div>`:''}
+        </td>
+        <td class="tc"><span style="font-size:11px;font-weight:600;color:${doc.req?'var(--re)':'var(--mu)'}">${doc.req?'Sí':'Opcional'}</span></td>
+        <td>
+          <label class="upload-zone ${ucls}" for="upl-${doc.id}" title="${hasFile?f.name:'Haz clic para cargar — la IA extraerá las fechas automáticamente'}">
+            <span class="upload-ico">${hasFile?'📄':'📎'}</span>
+            <span class="upload-txt">${hasFile?'Reemplazar':'Cargar · IA extrae fechas'}</span>
+            ${hasFile?`<span class="upload-fn">${f.name}</span>`:''}
+            ${f?.emision?`<span style="font-size:9px;color:var(--mu)">Emisión: ${f.emision}</span>`:''}
+          </label>
+          <input type="file" id="upl-${doc.id}" style="display:none" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
+            onchange="uploadDoc('${doc.id}',this)">
+        </td>
+        <td class="tc">
+          <input type="date" class="doc-venc-input" value="${f?.vencimiento||''}"
+            style="${!f?'opacity:0.4':''}"
+            ${!f?'disabled':''}
+            onchange="setDocVenc('${doc.id}',this.value)"
+            title="Fecha de vencimiento (auto-detectada por IA o ingresa manualmente)">
+          ${f?.vencimiento&&f?.aiResult?'<div style="font-size:9px;color:var(--te);margin-top:2px">🤖 auto-detectado</div>':''}
+        </td>
+        <td class="tc">${docDiasBadge(doc)}</td>
+        <td class="tc" style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px 6px">
+          ${hasFile?`<button class="doc-action-btn" onclick="viewDoc('${doc.id}')" title="Ver/Descargar">👁 Ver</button>`:''}
+          ${hasFile?`<button class="doc-action-del" onclick="deleteDoc('${doc.id}')" title="Eliminar">🗑</button>`:''}
+        </td>
+      </tr>`;
+    });
+
+    html += `</tbody></table></div></div>`;
+  });
+
+  document.getElementById('docs-container').innerHTML = html;
+}
+
+function togDocCat(id) {
+  const el = document.getElementById(id);
+  const idx = id.replace('dcat','');
+  const tog = document.getElementById('dtog'+idx);
+  const open = el.style.display !== 'none';
+  el.style.display = open ? 'none' : '';
+  tog.textContent = open ? '▶' : '▼';
+}
+
+function uploadDoc(docId, input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 15 * 1024 * 1024) { alert('El archivo supera 15MB. Por favor comprime el documento.'); return; }
+
+  // Show AI analyzing indicator on the row
+  const row = document.getElementById('drow-'+docId);
+  if (row) {
+    const td = row.querySelector('td:nth-child(4)');
+    if (td) td.innerHTML = `<div style="display:flex;align-items:center;gap:6px;padding:6px 0;font-size:11px;color:var(--te)">
+      <div style="width:16px;height:16px;border:2px solid var(--te);border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite"></div>
+      <span>Analizando con IA...</span>
+    </div>`;
+  }
+
+  const reader = new FileReader();
+  reader.onload = async e => {
+    const dataUrl = e.target.result;
+    const base64  = dataUrl.split(',')[1];
+    const isImage = file.type.startsWith('image/');
+    const isPDF   = file.type === 'application/pdf';
+
+    // Store file immediately
+    docFiles[docId] = {
+      name: file.name, size: file.size, type: file.type,
+      dataUrl, uploadDate: new Date().toISOString().split('T')[0],
+      vencimiento: docFiles[docId]?.vencimiento || '',
+      aiAnalyzing: true
+    };
+
+    // Try AI extraction
+    try {
+      let msgContent = [];
+
+      if (isImage) {
+        msgContent = [
+          { type:'image', source:{ type:'base64', media_type:file.type, data:base64 }},
+          { type:'text',  text: AI_PROMPT() }
+        ];
+      } else if (isPDF) {
+        msgContent = [
+          { type:'document', source:{ type:'base64', media_type:'application/pdf', data:base64 }},
+          { type:'text', text: AI_PROMPT() }
+        ];
+      } else {
+        // For Word/Excel we can't send binary directly — skip AI, just store
+        throw new Error('SKIP_AI');
+      }
+
+      const apiKey = getApiKey();
+      if (!apiKey) throw new Error('NO_API_KEY');
+
+      const resp = await fetch('https://api.anthropic.com/v1/messages', {
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'x-api-key': apiKey,
+          'anthropic-version':'2023-06-01',
+          'anthropic-dangerous-direct-browser-access':'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1500,
+          messages:[{ role:'user', content: msgContent }]
+        })
+      });
+
+      const data = await resp.json();
+      const text = data.content?.map(b=>b.text||'').join('') || '';
+
+      // Parse JSON from response
+      const jsonMatch = text.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        const result = JSON.parse(jsonMatch[0]);
+        docFiles[docId].aiAnalyzing = false;
+        docFiles[docId].aiResult    = result;
+
+        if (result.vencimiento && result.vencimiento !== 'null' && result.vencimiento !== '') {
+          docFiles[docId].vencimiento = result.vencimiento;
+        }
+        if (result.emision && result.emision !== 'null') {
+          docFiles[docId].emision = result.emision;
+        }
+        docFiles[docId].aiSummary    = result.resumen   || '';
+        docFiles[docId].aiDocType    = result.tipo_doc  || '';
+        docFiles[docId].aiConfidence = result.confianza || '';
+        docFiles[docId].titular      = result.titular   || '';
+        docFiles[docId].workerId     = result.trabajador_id || '';
+
+        // ── AUTO-UPDATE SEMÁFORO ──────────────────────────────
+        const vencFinal = (result.vencimiento && result.vencimiento !== 'null') 
+          ? result.vencimiento 
+          : calcVencimiento(result.emision || docFiles[docId].emision, result.categoria_sso, result.semaforo_campo);
+        if (vencFinal) docFiles[docId].vencimiento = vencFinal;
+        autoUpdateSemaforo(result, vencFinal);
+      }
+    } catch(err) {
+      docFiles[docId].aiAnalyzing = false;
+      if (err.message === 'NO_API_KEY') {
+        showToast('⚠ Configura tu API Key en Gestión Documental primero', 'warn');
+      } else if (err.message !== 'SKIP_AI') {
+        console.warn('AI extraction error:', err);
+        showToast('⚠ IA no pudo leer el documento · Ingresa fechas manualmente', 'warn');
+      }
+    }
+
+    saveDocFiles();
+    rDocs();
+    const venc = docFiles[docId]?.vencimiento;
+    const wid  = docFiles[docId]?.workerId;
+    const wname = wid ? (W.find(x=>x.id===wid)?.n.split(' ')[0]||'') : '';
+    showToast(
+      venc
+        ? `✅ ${file.name.substring(0,30)} · Vence: ${venc}${wname?' · '+wname:''}`
+        : `📎 ${file.name.substring(0,30)} cargado${wname?' · '+wname:''}`,
+      venc ? 'ok' : 'warn'
+    );
+  };
+  reader.readAsDataURL(file);
+}
+
+function setDocVenc(docId, val) {
+  if (docFiles[docId]) {
+    docFiles[docId].vencimiento = val;
+    saveDocFiles();
+    rDocs();
+  }
+}
+
+function viewDoc(docId) {
+  const f = docFiles[docId];
+  if (!f) return;
+  // Open in new tab
+  const a = document.createElement('a');
+  a.href = f.dataUrl;
+  a.download = f.name;
+  a.target = '_blank';
+  a.click();
+}
+
+function deleteDoc(docId) {
+  if (!confirm('¿Eliminar este documento? Esta acción no se puede deshacer.')) return;
+  delete docFiles[docId];
+  saveDocFiles();
+  rDocs();
+}
+
+function addDocRow(catIdx) {
+  const name = prompt('Nombre del nuevo documento:');
+  if (!name) return;
+  const desc = prompt('Descripción (opcional):') || '';
+  const cats = getDocCats();
+  const newId = 'dc_custom_' + Date.now();
+  cats[catIdx].docs.push({ id: newId, name, desc, req: false });
+  saveDocFiles();
+  rDocs();
+}
+
+function addDocCat() {
+  const name = prompt('Nombre de la nueva categoría:');
+  if (!name) return;
+  const ic = prompt('Ícono (emoji):') || '📁';
+  getDocCats().push({ id: 'dcat_' + Date.now(), ic, name, docs: [] });
+  saveDocFiles();
+  rDocs();
+}
+
+function saveDocFiles() {
+  try {
+    // Save doc metadata without dataUrl to keep localStorage light
+    const meta = {};
+    Object.entries(docFiles).forEach(([k,v]) => {
+      meta[k] = { name:v.name, size:v.size, type:v.type, uploadDate:v.uploadDate, vencimiento:v.vencimiento };
+    });
+    localStorage.setItem('agq26_docmeta', JSON.stringify(meta));
+    localStorage.setItem('agq26_doccats', JSON.stringify(docCats));
+    // Save file data separately (per doc, to avoid quota issues)
+    Object.entries(docFiles).forEach(([k,v]) => {
+      try { localStorage.setItem('agq26_file_'+k, v.dataUrl); } catch(e) {
+        console.warn('Archivo demasiado grande para localStorage:', k);
+      }
+    });
+  } catch(e) { console.warn('Error guardando documentos:', e); }
+}
+
+function loadDocFiles() {
+  try {
+    const meta = JSON.parse(localStorage.getItem('agq26_docmeta') || '{}');
+    const cats = localStorage.getItem('agq26_doccats');
+    if (cats) docCats = JSON.parse(cats);
+    Object.entries(meta).forEach(([k,v]) => {
+      const data = localStorage.getItem('agq26_file_'+k);
+      if (data) docFiles[k] = { ...v, dataUrl: data };
+      else docFiles[k] = { ...v, dataUrl: null }; // metadata only
+    });
+  } catch(e) {}
+}
+
+// ══════════════════════════════════════════════════
+// INIT
+load();
+loadDocFiles();
+mes=new Date().getMonth();
+document.getElementById('msel').value=mes;
+document.querySelectorAll('.ml').forEach(e=>e.textContent=MES[mes]);
+rDash();
+</script>
+</body>
+</html>
