@@ -192,9 +192,202 @@ table.dtbl td.tc{text-align:center}
 .ai{background:#EFF6FF;border-left:3px solid var(--bl)}
 @media print{#sb{display:none}#mn{margin-left:0;max-width:100%;padding:10px}.btn{display:none}}
 ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--bo);border-radius:3px}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE MOBILE — SafeTrack SSO
+   ══════════════════════════════════════════════════ */
+
+/* ── HAMBURGER BUTTON ────────────────────────────── */
+#mob-toggle{
+  display:none;
+  position:fixed;top:12px;left:12px;z-index:300;
+  width:42px;height:42px;border-radius:10px;
+  background:var(--pu);border:none;cursor:pointer;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  box-shadow:0 2px 12px rgba(74,64,128,.35);
+  transition:background .15s
+}
+#mob-toggle:hover{background:var(--td)}
+#mob-toggle span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:all .25s}
+#mob-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#mob-toggle.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+#mob-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ── SIDEBAR OVERLAY ─────────────────────────────── */
+#sb-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:150;
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)
+}
+
+/* ── BOTTOM NAV (mobile) ─────────────────────────── */
+#bot-nav{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:var(--pu);border-top:1px solid rgba(255,255,255,.12);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  flex-direction:row;justify-content:space-around;align-items:center
+}
+.bn-item{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:5px 8px;border-radius:8px;cursor:pointer;
+  color:rgba(255,255,255,.6);font-size:9px;font-weight:600;
+  letter-spacing:.02em;transition:all .15s;border:none;background:transparent;
+  font-family:'DM Sans',sans-serif;min-width:48px
+}
+.bn-item .bn-ic{font-size:18px;line-height:1}
+.bn-item.active,.bn-item:hover{background:rgba(122,189,59,.22);color:var(--gr)}
+
+/* ── BREAKPOINTS ─────────────────────────────────── */
+
+/* TABLET ≤ 900px */
+@media(max-width:900px){
+  :root{--sw:220px}
+  #mn{padding:20px 16px 36px}
+  .kg{grid-template-columns:repeat(2,1fr)}
+  .cgr{grid-template-columns:repeat(2,1fr)}
+  .rg{grid-template-columns:1fr}
+}
+
+/* MOBILE ≤ 640px */
+@media(max-width:640px){
+  /* Layout principal */
+  #mob-toggle{display:flex}
+  #bot-nav{display:flex}
+
+  body{display:block;background:var(--bg)}
+
+  /* Sidebar deslizable */
+  #sb{
+    transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+    z-index:200;box-shadow:4px 0 24px rgba(0,0,0,.25)
+  }
+  #sb.open{transform:translateX(0)}
+  #sb-overlay.open{display:block}
+
+  /* Main content */
+  #mn{
+    margin-left:0!important;max-width:100%!important;
+    padding:64px 12px 80px;
+    min-height:100vh
+  }
+
+  /* Page header */
+  .ph{flex-direction:column;gap:10px;margin-bottom:16px}
+  .ph>div:last-child{display:flex;flex-wrap:wrap;gap:6px}
+  .pt{font-size:17px}
+  .pst{font-size:11px}
+
+  /* KPI grid → 2 columnas */
+  .kg{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  .kc{padding:12px 14px}
+  .kv{font-size:26px}
+
+  /* Pilares dashboard → 1 columna */
+  #mn>div[style*="grid-template-columns:repeat(3"]{
+    grid-template-columns:1fr!important;gap:10px!important
+  }
+
+  /* Progress bar */
+  .gpw{flex-wrap:wrap;gap:8px;padding:10px 14px}
+  .gpl{font-size:12px;width:100%}
+  .gpp{font-size:15px}
+
+  /* Section blocks */
+  .sblk{margin-bottom:14px}
+  .sh{font-size:12px;padding:8px 12px}
+  .spb{font-size:9px}
+
+  /* Tables → scroll horizontal */
+  .atw,.doc-cat>.atw,table.at,table.wt,table.stbl,table.dtbl{min-width:600px}
+  div[style*="overflow-x:auto"]{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .wcard div:not(.wch){overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  /* Capacitaciones → 1 columna */
+  .cgr{grid-template-columns:1fr;gap:10px}
+
+  /* Botones */
+  .btn{padding:7px 12px;font-size:11px}
+
+  /* Resumen 2 col → 1 col */
+  .rg{grid-template-columns:1fr;gap:12px}
+  .rc{padding:14px}
+
+  /* Doc KPI → 2 col */
+  #doc-kpi{grid-template-columns:repeat(2,1fr)!important;gap:10px}
+
+  /* Drop zone */
+  #drop-zone{padding:24px 16px!important}
+  #drop-zone > div:nth-child(2){font-size:15px!important}
+  #drop-zone > div:nth-child(3){font-size:11px!important}
+  #drop-zone > div:nth-child(5){flex-wrap:wrap!important;gap:8px!important;font-size:10px!important}
+
+  /* API key banner */
+  #apikey-config{flex-direction:column!important;gap:10px!important;padding:14px!important}
+  #apikey-config > div:last-child{flex-direction:column!important;width:100%}
+  #apikey-input{width:100%!important}
+
+  /* Semáforos tabla */
+  .stbl td,.stbl th{padding:5px 4px!important;font-size:10px!important}
+  .stbl th.tl{min-width:120px}
+  .vf{width:80px}
+
+  /* Informe ejecutivo */
+  #exec-body > div:first-child > div:last-child{
+    grid-template-columns:repeat(2,1fr)!important
+  }
+  #exec-body > div:first-child > div:first-child{
+    flex-direction:column!important;gap:10px
+  }
+  #exec-body > div:first-child > div:first-child > div:last-child{
+    text-align:left!important
+  }
+  #exec-body > div:first-child > div:first-child > div:first-child > div:first-child{
+    font-size:22px!important
+  }
+
+  /* Toast position */
+  #toast{bottom:80px!important;right:12px!important;left:12px!important;max-width:100%!important}
+
+  /* Selector mes */
+  .ms{padding:10px}
+}
+
+/* SMALL MOBILE ≤ 380px */
+@media(max-width:380px){
+  .kg{grid-template-columns:1fr}
+  #doc-kpi{grid-template-columns:1fr!important}
+  .kv{font-size:22px}
+  #mn{padding:58px 10px 76px}
+  .btn{padding:6px 10px;font-size:10px}
+}
 </style>
 </head>
 <body>
+<!-- MOBILE: Hamburger + Overlay -->
+<button id="mob-toggle" onclick="toggleSidebar()" aria-label="Menú">
+  <span></span><span></span><span></span>
+</button>
+<div id="sb-overlay" onclick="closeSidebar()"></div>
+
+<!-- BOTTOM NAV (mobile only) -->
+<nav id="bot-nav">
+  <button class="bn-item active" onclick="goBn('dash',this)">
+    <span class="bn-ic">📊</span>Dashboard
+  </button>
+  <button class="bn-item" onclick="goBn('acts',this)">
+    <span class="bn-ic">✅</span>Actividades
+  </button>
+  <button class="bn-item" onclick="goBn('caps',this)">
+    <span class="bn-ic">🎓</span>Capacit.
+  </button>
+  <button class="bn-item" onclick="goBn('salud',this)">
+    <span class="bn-ic">👷</span>Salud
+  </button>
+  <button class="bn-item" onclick="goBn('docs',this)">
+    <span class="bn-ic">📁</span>Docs
+  </button>
+</nav>
+
 <nav id="sb">
   <div class="sbl"><div class="sbn">AGQ Labs</div><div class="sbs">Caserones · Lundin Mining</div><div class="sbb">SSO 2026</div></div>
   <div class="ss">
@@ -286,7 +479,7 @@ table.dtbl td.tc{text-align:center}
     <div class="wch">
       <h3>👷 Dotación del Contrato · <span style="font-weight:400;color:var(--mu)">11 trabajadores · Clic en checkbox para actualizar</span></h3>
     </div>
-    <div style="overflow-x:auto">
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
       <table class="wt">
         <thead><tr>
           <th class="tl" style="width:26px">#</th>
@@ -315,11 +508,11 @@ table.dtbl td.tc{text-align:center}
       <span style="margin-left:auto;font-size:10px;color:var(--mu)">Ingresa fecha de vencimiento para activar el semáforo</span>
     </div>
     <div style="padding:12px 18px;border-bottom:1px solid var(--bo)"><h3 style="font-size:13px;font-weight:700;color:var(--pu)">📚 Cursos Obligatorios</h3></div>
-    <div style="overflow-x:auto"><table class="stbl"><thead><tr id="ch"></tr></thead><tbody id="cb"></tbody></table></div>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="stbl"><thead><tr id="ch"></tr></thead><tbody id="cb"></tbody></table></div>
     <div style="padding:12px 18px;border-top:1px solid var(--bo);border-bottom:1px solid var(--bo)"><h3 style="font-size:13px;font-weight:700;color:var(--pu)">🩺 Exámenes Preocupacionales y Periódicos</h3></div>
-    <div style="overflow-x:auto"><table class="stbl"><thead><tr id="eh"></tr></thead><tbody id="eb"></tbody></table></div>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="stbl"><thead><tr id="eh"></tr></thead><tbody id="eb"></tbody></table></div>
     <div style="padding:12px 18px;border-top:1px solid var(--bo);border-bottom:1px solid var(--bo)"><h3 style="font-size:13px;font-weight:700;color:var(--pu)">🧠 Aptitudes, Licencias y Vacunas</h3></div>
-    <div style="overflow-x:auto"><table class="stbl"><thead><tr id="ah"></tr></thead><tbody id="ab"></tbody></table></div>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="stbl"><thead><tr id="ah"></tr></thead><tbody id="ab"></tbody></table></div>
   </div>
 </div>
 
@@ -2170,6 +2363,52 @@ function loadDocFiles() {
     });
   } catch(e) {}
 }
+
+// ══════════════════════════════════════════════════
+// MOBILE NAVIGATION
+// ══════════════════════════════════════════════════
+function toggleSidebar(){
+  const sb=document.getElementById('sb');
+  const ov=document.getElementById('sb-overlay');
+  const btn=document.getElementById('mob-toggle');
+  const open=sb.classList.toggle('open');
+  btn.classList.toggle('open',open);
+  ov.classList.toggle('open',open);
+  document.body.style.overflow=open?'hidden':'';
+}
+function closeSidebar(){
+  document.getElementById('sb').classList.remove('open');
+  document.getElementById('sb-overlay').classList.remove('open');
+  document.getElementById('mob-toggle').classList.remove('open');
+  document.body.style.overflow='';
+}
+// Bottom nav navigation
+function goBn(name,el){
+  document.querySelectorAll('.bn-item').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  // Mirror to sidebar nav items
+  const niMap={dash:0,acts:1,caps:2,salud:4,docs:5};
+  const nis=document.querySelectorAll('.ni');
+  nis.forEach(n=>n.classList.remove('active'));
+  if(niMap[name]!==undefined && nis[niMap[name]]) nis[niMap[name]].classList.add('active');
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pg-'+name).classList.add('active');
+  closeSidebar();
+  ({dash:rDash,acts:rActs,caps:rCaps,salud:()=>{rWork();rSalud();},docs:rDocs,exec:rExec})[name]();
+  // Scroll to top on mobile
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+// Override go() to also sync bottom nav on sidebar click
+const _go=go;
+window.go=function(name,el){
+  _go(name,el);
+  closeSidebar();
+  // Sync bottom nav
+  const bnMap={dash:0,acts:1,caps:2,salud:3,docs:4};
+  const bns=document.querySelectorAll('.bn-item');
+  bns.forEach(b=>b.classList.remove('active'));
+  if(bnMap[name]!==undefined && bns[bnMap[name]]) bns[bnMap[name]].classList.add('active');
+};
 
 // ══════════════════════════════════════════════════
 // INIT
